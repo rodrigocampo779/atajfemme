@@ -1717,6 +1717,18 @@
         { color:"Chocolate", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" }
       ],
       size:"tall"
+    },
+    {
+      id:"inna", name:"Vestido Inna", tag:"New in", cat:"vestidos", xmasNew:true,
+      desc:"Vestido largo de morley con espalda descubierta. Cada color tiene talles limitados — elegí primero el color.",
+      price:20000, img:"img/p/inna_negro-94c2ad1c.jpg",
+      alt:"Modelo con Vestido Inna negro largo de morley con espalda descubierta",
+      sizeOrder:["S/M","M/L"],
+      variants:[
+        { color:"Negro", sizes:["M/L"], img:"img/p/inna_negro-94c2ad1c.jpg", alt:"Modelo con Vestido Inna negro largo de morley con espalda descubierta" },
+        { color:"Azul marino", sizes:["S/M"], img:"img/p/inna_azul-63071674.jpg", alt:"Modelo con Vestido Inna azul marino largo de morley con espalda descubierta" }
+      ],
+      size:"tall"
     }
   ];
 
@@ -1791,6 +1803,7 @@
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
     "kind": { "Negro|Único":1, "Crema|Único":1 },
+    "inna": { "Negro|M/L":2, "Azul marino|S/M":1 },
     "aisha": { "Negro|S":2, "Negro|M":2, "Negro|L":2, "Blanco|S":2, "Blanco|M":2, "Blanco|L":2, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2, "|L":1 },
     "lia": { "|S":2, "|M":2, "|L":2 },
@@ -1933,6 +1946,7 @@
   var STANDARD_SIZES = ["S","M","L"];
   // Full size run of a product: S/M/L for products sized that way; otherwise its size chart plus any size a color still has.
   function sizeRange(p){
+    if(p.sizeOrder) return p.sizeOrder.slice();
     var range = p.measures ? Object.keys(p.measures).map(function(k){ return k.replace(/\s*\(.*\)$/, ""); }) : [];
     var available = p.variants ? p.variants.reduce(function(a,v){ return a.concat(v.sizes); }, []) : p.sizes;
     available.forEach(function(s){ if(range.indexOf(s) === -1) range.push(s); });
@@ -2249,7 +2263,7 @@
 
   /* ---------- Colección Navidad: se arma sola a la hora del lanzamiento ---------- */
   // Prendas que pasan a la sección (en este orden). Para sumar una nueva, agregar su id acá.
-  var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","aisha","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   var xmasOpen = false;
   function openXmas(){
     try{
