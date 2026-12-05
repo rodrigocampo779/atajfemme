@@ -1640,6 +1640,21 @@
         "M/L":{ "Contorno de cintura":"76cm (se estira hasta 110cm)", "Largo":"29cm" }
       },
       sizes:["S/M","M/L"], colors:null, size:"tall"
+    },
+    {
+      id:"kind", name:"Top Kind", tag:"New in", cat:"tops", xmasNew:true,
+      desc:"Top con puntilla en el escote y breteles finos. Talle único: elegí primero el color.",
+      price:14000, img:"img/p/kind_percha-0ba09d34.jpg",
+      alt:"Top Kind negro y crema con puntilla, en percha",
+      gallery:[ { img:"img/p/kind-729ae4c7.jpg", alt:"Modelo con Top Kind negro con puntilla y breteles finos" } ],
+      measures:{
+        "Único":{ "Contorno de pecho":"32cm", "Contorno de cintura":"31cm", "Largo de torso":"42cm" }
+      },
+      variants:[
+        { color:"Negro", sizes:["Único"], img:"img/p/kind_percha-0ba09d34.jpg", alt:"Top Kind negro y crema con puntilla, en percha" },
+        { color:"Crema", sizes:["Único"], img:"img/p/kind_percha-0ba09d34.jpg", alt:"Top Kind negro y crema con puntilla, en percha" }
+      ],
+      size:"tall"
     }
   ];
 
@@ -1713,6 +1728,7 @@
     },
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
+    "kind": { "Negro|Único":1, "Crema|Único":1 },
     "rosario": {
       "Negro|S":1, "Negro|M":1, "Negro|L":1,
       "Blanco|S":1, "Blanco|M":1, "Blanco|L":1
@@ -2167,7 +2183,7 @@
 
   /* ---------- Colección Navidad: se arma sola a la hora del lanzamiento ---------- */
   // Prendas que pasan a la sección (en este orden). Para sumar una nueva, agregar su id acá.
-  var XMAS_IDS = ["joaquina","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["joaquina","kind","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   var xmasOpen = false;
   function openXmas(){
     try{
