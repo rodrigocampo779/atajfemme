@@ -1690,6 +1690,23 @@
       price:15000, img:"img/p/erika-929e4af6.jpg",
       alt:"Pollera Erika negra de satén con puntilla y abertura, en percha",
       sizes:["S","M","L"], colors:null, size:"tall"
+    },
+    {
+      id:"aisha", name:"Minifalda Aisha", tag:"New in", cat:"faldas", xmasNew:true,
+      desc:"Mini falda short de microfibra al vuelo, con corte. Cada color tiene talles limitados — elegí primero el color.",
+      price:14000, img:"img/p/aisha-8a33d013.jpg",
+      alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha",
+      measures:{
+        S:{ "Contorno de cintura":"68cm (se estira hasta 90cm)", "Largo":"30cm" },
+        M:{ "Contorno de cintura":"70cm (se estira hasta 92cm)", "Largo":"31cm" },
+        L:{ "Contorno de cintura":"72cm (se estira hasta 94cm)", "Largo":"30cm" }
+      },
+      variants:[
+        { color:"Negro", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" },
+        { color:"Blanco", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" },
+        { color:"Chocolate", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" }
+      ],
+      size:"tall"
     }
   ];
 
@@ -1764,6 +1781,7 @@
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
     "kind": { "Negro|Único":1, "Crema|Único":1 },
+    "aisha": { "Negro|S":1, "Negro|M":1, "Negro|L":1, "Blanco|S":1, "Blanco|M":1, "Blanco|L":1, "Chocolate|S":1, "Chocolate|M":1, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2, "|L":1 },
     "lia": { "|S":2, "|M":2, "|L":2 },
     "eloise": { "Blanco|S":3, "Blanco|M":3, "Blanco|L":2, "Negro|S":3, "Negro|M":3, "Negro|L":2 },
@@ -2221,7 +2239,7 @@
 
   /* ---------- Colección Navidad: se arma sola a la hora del lanzamiento ---------- */
   // Prendas que pasan a la sección (en este orden). Para sumar una nueva, agregar su id acá.
-  var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","aisha","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   var xmasOpen = false;
   function openXmas(){
     try{
