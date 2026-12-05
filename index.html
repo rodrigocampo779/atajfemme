@@ -1655,6 +1655,26 @@
         { color:"Crema", sizes:["Único"], img:"img/p/kind_percha-0ba09d34.jpg", alt:"Top Kind negro y crema con puntilla, en percha" }
       ],
       size:"tall"
+    },
+    {
+      id:"eloise", name:"Top Eloise", tag:"New in", cat:"tops", xmasNew:true,
+      desc:"Top de algodón con lycra, escote halter con puntilla. Cada color tiene talles limitados — elegí primero el color.",
+      price:12000, img:"img/p/eloise_ambos-43afa736.jpg",
+      alt:"Top Eloise halter con puntilla, en blanco y negro",
+      gallery:[
+        { img:"img/p/eloise_blanco-25116076.jpg", alt:"Top Eloise blanco halter con puntilla, en maniquí" },
+        { img:"img/p/eloise_negro-9d29b3f7.jpg", alt:"Top Eloise negro halter con puntilla, en maniquí" }
+      ],
+      measures:{
+        S:{ "Contorno de pecho":"60cm (se estira hasta 84cm)", "Largo":"32cm" },
+        M:{ "Contorno de pecho":"62cm (se estira hasta 86cm)", "Largo":"33cm" },
+        L:{ "Contorno de pecho":"64cm (se estira hasta 88cm)", "Largo":"34cm" }
+      },
+      variants:[
+        { color:"Blanco", sizes:["S","M","L"], img:"img/p/eloise_ambos-43afa736.jpg", alt:"Top Eloise halter con puntilla, en blanco y negro" },
+        { color:"Negro", sizes:["S","M","L"], img:"img/p/eloise_ambos-43afa736.jpg", alt:"Top Eloise halter con puntilla, en blanco y negro" }
+      ],
+      size:"tall"
     }
   ];
 
@@ -1729,6 +1749,7 @@
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
     "kind": { "Negro|Único":1, "Crema|Único":1 },
+    "eloise": { "Blanco|S":1, "Blanco|M":1, "Blanco|L":1, "Negro|S":1, "Negro|M":1, "Negro|L":1 },
     "rosario": {
       "Negro|S":1, "Negro|M":1, "Negro|L":1,
       "Blanco|S":1, "Blanco|M":1, "Blanco|L":1
@@ -2183,7 +2204,7 @@
 
   /* ---------- Colección Navidad: se arma sola a la hora del lanzamiento ---------- */
   // Prendas que pasan a la sección (en este orden). Para sumar una nueva, agregar su id acá.
-  var XMAS_IDS = ["joaquina","kind","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["joaquina","kind","eloise","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   var xmasOpen = false;
   function openXmas(){
     try{
