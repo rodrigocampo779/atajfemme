@@ -254,7 +254,8 @@
     text-decoration:none; color:#fff; padding:.85rem 1.6rem; font-size:.88rem;
     background:linear-gradient(135deg,#b3283a,var(--xred)); box-shadow:0 8px 24px -10px rgba(179,40,58,.7);
   }
-  /* sección Colección Navidad (aparece sola al lanzarse) */
+  #navidadPill[hidden]{ display:none; }
+  /* sección Colección Navidad (reemplazada por la pestaña "Navidad") */
   .xmas[hidden]{ display:none; }
   .xmas{ margin-top:1.6rem; }
   .drop__card.xmas__head{ grid-template-columns:1fr; text-align:center; justify-items:center; padding:1.5rem 1.4rem; }
@@ -877,18 +878,6 @@
     </div>
   </section>
 
-  <section class="wrap xmas" id="navidad" hidden>
-    <div class="drop__card xmas__head">
-      <div class="drop__snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="drop__main">
-        <p class="drop__eyebrow">Edición especial</p>
-        <h2 class="drop__title">Colección <em>Navidad</em> 🎄</h2>
-        <p class="drop__sub">Pocas unidades por modelo. Elegí tu favorita antes de que se agote.</p>
-      </div>
-    </div>
-    <div class="shop-grid" id="xmasGrid"></div>
-  </section>
-
   <section id="tienda" class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -899,6 +888,7 @@
     <div class="shop-filters reveal" id="shopFilters">
       <div class="filter-cats" id="filterCats" role="group" aria-label="Filtrar por categoría">
         <button type="button" class="pill is-active" data-cat="all">Todos</button>
+        <button type="button" class="pill" data-cat="navidad" id="navidadPill" hidden>Navidad 🎄</button>
         <button type="button" class="pill" data-cat="tops">Tops</button>
         <button type="button" class="pill" data-cat="musculosas">Musculosas</button>
         <button type="button" class="pill" data-cat="remeras">Remeras</button>
@@ -2043,8 +2033,9 @@
         '<button type="button" class="btn btn--add" data-add="'+p.id+'">Agregar al carrito</button>'+
       '</div>';
 
-    (p.xmasNew ? document.getElementById("xmasGrid") : grid).appendChild(card);
-    cardEntries.push({ card:card, cat:p.cat, onSale:!!p.oldPrice, text:(p.name+" "+p.desc).toLowerCase() });
+    grid.appendChild(card);
+    if(p.xmasNew) card.hidden = true;
+    cardEntries.push({ card:card, cat:p.cat, xmasNew:!!p.xmasNew, onSale:!!p.oldPrice, text:(p.name+" "+p.desc).toLowerCase() });
 
     // Varias fotos del mismo producto: p.gallery = fotos extra después de la principal.
     if(p.gallery && p.gallery.length){
@@ -2265,37 +2256,30 @@
     });
   });
 
-  /* ---------- Colección Navidad: se arma sola a la hora del lanzamiento ---------- */
-  // Prendas que pasan a la sección (en este orden). Para sumar una nueva, agregar su id acá.
+  /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
+  // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
   var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
+  var XMAS_NEW = ["joaquina","kind","eloise","lia","erika","aisha","inna"];
   var xmasOpen = false;
+  function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
     try{
       if(xmasOpen) return;
-      var sec = document.getElementById("navidad"), xg = document.getElementById("xmasGrid");
-      if(!sec || !xg) return;
-      XMAS_IDS.forEach(function(id){
-        var card = document.getElementById("p-" + id);
-        if(!card) return;
-        card.classList.remove("piece--row-start");
-        xg.appendChild(card);
-      });
       xmasOpen = true;
       window.xmasIsOpen = true;
+      for(var i = XMAS_NEW.length - 1; i >= 0; i--){
+        var card = document.getElementById("p-" + XMAS_NEW[i]);
+        if(!card) continue;
+        card.classList.remove("piece--row-start");
+        card.hidden = false;
+        grid.insertBefore(card, grid.firstChild);
+      }
       var banner = document.getElementById("dropNavidad");
       if(banner) banner.hidden = true;
-      sec.hidden = false;
-      refreshXmas();
-    }catch(e){}
-  }
-  function refreshXmas(){
-    try{
-      var sec = document.getElementById("navidad"), xg = document.getElementById("xmasGrid");
-      if(!xmasOpen || !sec || !xg) return;
-      var any = false;
-      Array.prototype.forEach.call(xg.children, function(c){ if(!c.hidden) any = true; });
-      sec.hidden = !any;
-      xg.classList.toggle("is-filtered", grid.classList.contains("is-filtered"));
+      var pill = document.getElementById("navidadPill");
+      if(pill) pill.hidden = false;
+      try{ applyFilters(); }catch(e){}
     }catch(e){}
   }
   window.openXmas = openXmas;
@@ -2316,7 +2300,6 @@
     shopFiltersEl.hidden = true;
     deepLinkBannerName.textContent = product.name;
     deepLinkBanner.hidden = false;
-    refreshXmas();
     return true;
   }
 
@@ -2354,15 +2337,15 @@
     var q = searchInput.value.trim().toLowerCase();
     var visible = 0;
     cardEntries.forEach(function(entry){
-      var matchesCat = activeCat === "all" || (activeCat === "ofertas" ? entry.onSale : entry.cat === activeCat);
+      var matchesCat = activeCat === "all" || (activeCat === "ofertas" ? entry.onSale : (activeCat === "navidad" ? isXmas(entry) : entry.cat === activeCat));
       var matchesQuery = q === "" || entry.text.indexOf(q) !== -1;
       var show = matchesCat && matchesQuery;
+      if(entry.xmasNew && !xmasOpen) show = false;
       entry.card.hidden = !show;
       if(show) visible++;
     });
     grid.classList.toggle("is-filtered", activeCat !== "all" || q !== "");
     shopEmpty.hidden = visible > 0;
-    refreshXmas();
   }
 
   function closeSearch(){
