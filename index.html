@@ -2285,6 +2285,15 @@
         card.hidden = false;
         grid.insertBefore(card, grid.firstChild);
       }
+      // Todo lo nuevo junto: después de la colección van las otras "New in" y Pleasure; recién ahí las Vintage.
+      var after = document.getElementById("p-" + XMAS_NEW[XMAS_NEW.length - 1]);
+      PRODUCTS.filter(function(p){ return p.tag === "New in" && !p.xmasNew; })
+        .map(function(p){ return p.id; }).concat(["pleasure"]).forEach(function(id){
+          var c = document.getElementById("p-" + id);
+          if(c && after){ grid.insertBefore(c, after.nextSibling); after = c; }
+        });
+      // sin saltos de fila forzados, para que no queden huecos
+      Array.prototype.forEach.call(grid.querySelectorAll(".piece--row-start"), function(c){ c.classList.remove("piece--row-start"); });
       var banner = document.getElementById("dropNavidad");
       if(banner) banner.hidden = true;
       var pill = document.getElementById("navidadPill");
