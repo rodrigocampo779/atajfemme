@@ -821,13 +821,13 @@
 <div class="announce-bar" aria-hidden="true">
   <div class="announce-track">
     <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a partir de $50.000</span>
-    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a todo CABA a partir de 3 prendas</span>
+    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis en CABA y Zona 1 a partir de 3 prendas</span>
     <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a partir de $50.000</span>
-    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a todo CABA a partir de 3 prendas</span>
+    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis en CABA y Zona 1 a partir de 3 prendas</span>
     <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a partir de $50.000</span>
-    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a todo CABA a partir de 3 prendas</span>
+    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis en CABA y Zona 1 a partir de 3 prendas</span>
     <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a partir de $50.000</span>
-    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis a todo CABA a partir de 3 prendas</span>
+    <span><svg class="hw"><use href="#heart-wire"/></svg>Envío gratis en CABA y Zona 1 a partir de 3 prendas</span>
   </div>
 </div>
 
@@ -948,7 +948,7 @@
       <div>
         <h4>Envíos</h4>
         <p>CABA $4.500 · Gran Buenos Aires desde $5.600 · Interior por Andreani, a cotizar.</p>
-        <p><strong>Gratis</strong> a todo CABA desde 3 prendas, y a cualquier destino en compras desde $50.000.</p>
+        <p><strong>Gratis</strong> desde 3 prendas a CABA y Zona 1 (Avellaneda, Lanús, Lomas de Zamora, Vicente López, San Isidro, Matanza Norte, San Martín, Tres de Febrero, Morón, Hurlingham, Ituzaingó), y a cualquier destino en compras desde $50.000.</p>
       </div>
       <div>
         <h4>Pagos</h4>
@@ -1099,7 +1099,7 @@
       <option value="zona3">Zona 3 (Nordelta, Pilar, Villa Rosa, Del Viso, Garín, Ing. Maschwitz, Derqui, Luján, General Rodríguez, Cañuelas, Marcos Paz, Máximo Paz, San Vicente, Guernica, La Plata, Berisso, Ensenada, Zárate, Campana) — $8.200</option>
       <option value="otra">Otra localidad / interior del país — a cotizar por Andreani</option>
     </select>
-    <p class="drawer__ship-hint">Envío gratis a todo CABA a partir de 3 prendas, y a todo destino en compras desde $50.000.</p>
+    <p class="drawer__ship-hint">Envío gratis a CABA y Zona 1 a partir de 3 prendas, y a todo destino en compras desde $50.000.</p>
     <input type="text" id="fieldLocation" placeholder="Localidad / dirección de envío">
     <input type="text" id="fieldZip" placeholder="Código postal">
     <div class="drawer__payment">
@@ -2515,6 +2515,9 @@
     return result;
   }
 
+  // Zonas con envío gratis a partir de 3 prendas.
+  function freeByCount(zoneKey){ return zoneKey === "caba" || zoneKey === "zona1"; }
+
   // returns { price:number|null, label:string, free:boolean }
   function computeShipping(zoneKey, subtotal, count){
     if(!zoneKey) return null;
@@ -2522,7 +2525,7 @@
     if(zoneKey === "pickup") return { price:0, label:zone.label, free:false };
     if(zoneKey === "otra") return { price:null, label:zone.label, free:false };
     if(subtotal >= FREE_SHIPPING_FROM) return { price:0, label:zone.label, free:true };
-    if(zoneKey === "caba" && count >= 3) return { price:0, label:zone.label, free:true };
+    if(freeByCount(zoneKey) && count >= 3) return { price:0, label:zone.label, free:true };
     return { price:zone.price, label:zone.label, free:false };
   }
 
@@ -2550,11 +2553,16 @@
     var zone = fieldZone.value;
     cartShipProgress.hidden = zone === "pickup";
     if(zone === "pickup") return;
-    var free = amount >= FREE_SHIPPING_FROM || (zone === "caba" && cartCount() >= 3);
+    var byCount = freeByCount(zone);
+    var free = amount >= FREE_SHIPPING_FROM || (byCount && cartCount() >= 3);
+    var missing = 3 - cartCount();
     cartShipText.textContent = free
       ? "¡Tenés envío gratis! 🖤"
-      : "Te faltan " + fmt(FREE_SHIPPING_FROM - amount) + " para el envío gratis";
-    cartShipBar.style.width = (free ? 100 : Math.round(amount / FREE_SHIPPING_FROM * 100)) + "%";
+      : byCount
+        ? (missing === 1 ? "Te falta 1 prenda para el envío gratis" : "Te faltan " + missing + " prendas para el envío gratis")
+        : "Te faltan " + fmt(FREE_SHIPPING_FROM - amount) + " para el envío gratis";
+    var progress = Math.max(amount / FREE_SHIPPING_FROM, byCount ? cartCount() / 3 : 0);
+    cartShipBar.style.width = (free ? 100 : Math.round(progress * 100)) + "%";
   }
 
   function updateTotals(){
