@@ -1637,21 +1637,6 @@
       sizes:["S/M","M/L"], colors:null, size:"tall"
     },
     {
-      id:"kind", name:"Top Kind", tag:"New in", cat:"tops", xmasNew:true,
-      desc:"Top con puntilla en el escote y breteles finos. Talle único: elegí primero el color.",
-      price:14000, img:"img/p/kind_percha-0ba09d34.jpg",
-      alt:"Top Kind negro y crema con puntilla, en percha",
-      gallery:[ { img:"img/p/kind-729ae4c7.jpg", alt:"Modelo con Top Kind negro con puntilla y breteles finos" } ],
-      measures:{
-        "Único":{ "Contorno de pecho":"64cm", "Contorno de cintura":"62cm", "Largo de torso":"42cm" }
-      },
-      variants:[
-        { color:"Negro", sizes:["Único"], img:"img/p/kind_percha-0ba09d34.jpg", alt:"Top Kind negro y crema con puntilla, en percha" },
-        { color:"Crema", sizes:["Único"], img:"img/p/kind_percha-0ba09d34.jpg", alt:"Top Kind negro y crema con puntilla, en percha" }
-      ],
-      size:"tall"
-    },
-    {
       id:"eloise", name:"Top Eloise", tag:"New in", cat:"tops", xmasNew:true,
       desc:"Top de algodón con lycra, escote halter con puntilla. Cada color tiene talles limitados — elegí primero el color.",
       price:12000, img:"img/p/eloise_ambos-43afa736.jpg",
@@ -1806,7 +1791,7 @@
     },
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
-    "kind": { "Negro|Único":1 },
+    "kind": {},
     "inna": { "Negro|M/L":2, "Azul marino|S/M":1 },
     "aisha": { "Negro|M":2, "Blanco|M":1, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2 },
@@ -1821,8 +1806,8 @@
     "scott": { "|S":1 },
     "tania": { "|S":1 },
     "aurora": {
-      "Negro|S":1, "Negro|L":1,
-      "Chocolate|S":1, "Chocolate|L":1
+      "Negro|L":1,
+      "Chocolate|S":1
     },
     "anya": { "|M":1, "|L":2 },
     "emilia": {
@@ -2268,9 +2253,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["joaquina","kind","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["lia","joaquina","kind","eloise","erika","aisha","inna"];
+  var XMAS_NEW = ["lia","joaquina","eloise","erika","aisha","inna"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
