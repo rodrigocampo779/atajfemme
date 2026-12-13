@@ -1713,6 +1713,13 @@
         "M/L":{ "Contorno de pecho":"72cm (se estira hasta 108cm)", "Contorno de cintura":"66cm (se estira hasta 98cm)", "Largo":"118cm" }
       },
       sizeOrder:["S/M","M/L"],
+      gallery:[
+        { img:"img/p/inna_azul-63071674.jpg", alt:"Modelo con Vestido Inna azul marino largo de morley con espalda descubierta" },
+        { img:"img/p/inna_negro_maniqui-fd9eb55c.jpg", alt:"Vestido Inna negro en maniquí, de frente" },
+        { img:"img/p/inna_azul_frente-cdbb1895.jpg", alt:"Vestido Inna azul marino en maniquí, de frente" },
+        { img:"img/p/inna_azul_espalda-c1347e84.jpg", alt:"Vestido Inna azul marino en maniquí, de espalda, con espalda abierta y tajo" }
+      ],
+      photoByColor:true,
       variants:[
         { color:"Negro", sizes:["M/L"], img:"img/p/inna_negro-94c2ad1c.jpg", alt:"Modelo con Vestido Inna negro largo de morley con espalda descubierta" },
         { color:"Azul marino", sizes:["S/M"], img:"img/p/inna_azul-63071674.jpg", alt:"Modelo con Vestido Inna azul marino largo de morley con espalda descubierta" }
@@ -2059,7 +2066,10 @@
           for(var k=0;k<d.length;k++){ d[k].className = (k === gi ? "is-on" : ""); }
         }
         show(0);
-        card._gallery = { step:function(dir){ show(gi + dir); } };
+        card._gallery = {
+          step:function(dir){ show(gi + dir); },
+          showImg:function(src){ for(var k=0;k<n;k++){ if(photos[k].img === src){ show(k); return; } } }
+        };
         prevBtn.addEventListener("click", function(e){ e.stopPropagation(); show(gi - 1); });
         nextBtn.addEventListener("click", function(e){ e.stopPropagation(); show(gi + 1); });
         var tx = null;
@@ -2158,6 +2168,8 @@
           var photo = card.querySelector(".piece__photo");
           photo.src = variant.img;
           photo.alt = variant.alt;
+        } else if(p.photoByColor){
+          card._gallery.showImg(variant.img);
         }
 
         var cr = card.querySelector('[data-role="colors"]');
