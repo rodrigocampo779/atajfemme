@@ -1195,7 +1195,7 @@
 
   var PRODUCTS = [
     {
-      id:"remera-vintage", name:"Remera Vintage", tag:"Más vendida", cat:"remeras", promo:"vintage",
+      id:"remera-vintage", name:"Remera Vintage", tag:"La más pedida", cat:"remeras", promo:"vintage",
       desc:"Baby tee a rayas, cuello redondo, estilo Y2K. Cada color tiene talles limitados — elegí primero el color.",
       price:13000, img:"img/p/remera_modelo-08ab3de0.jpg",
       alt:"Modelo con Remera Vintage", size:"tall",
@@ -2027,7 +2027,7 @@
       }
     }
 
-    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Oferta":"piece__tag--offer", "New in":"piece__tag--new" };
+    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Oferta":"piece__tag--offer", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
 
     card.innerHTML =
@@ -2311,6 +2311,9 @@
   }
   window.openXmas = openXmas;
   if((window.XMAS_LAUNCH && Date.now() >= window.XMAS_LAUNCH) || /[?&]xmas=1/.test(location.search)) openXmas();
+  // La más pedida va primera en la tienda, antes que lo nuevo.
+  var topCard = document.getElementById("p-remera-vintage");
+  if(topCard){ topCard.classList.remove("piece--row-start"); grid.insertBefore(topCard, grid.firstChild); }
 
   /* ---------- link directo a un producto (ej. desde Instagram) ---------- */
   var shopFiltersEl = document.getElementById("shopFilters");
