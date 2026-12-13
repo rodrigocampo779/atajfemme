@@ -493,6 +493,8 @@
     box-shadow:0 0 0 1px rgba(12,11,13,.35);
   }
   .piece__dots span.is-on{ background:var(--rose); }
+  /* con muchas fotos los puntitos van arriba de la etiqueta para que no se tapen */
+  .piece__dots--many{ bottom:3rem; }
 
   .lightbox{
     position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
@@ -2058,7 +2060,7 @@
         var frame = card.querySelector(".piece__frame");
         var photoEl = frame.querySelector(".piece__photo");
         var dots = document.createElement("div");
-        dots.className = "piece__dots";
+        dots.className = "piece__dots" + (n > 6 && p.tag ? " piece__dots--many" : "");
         dots.innerHTML = photos.map(function(){ return "<span></span>"; }).join("");
         var prevBtn = document.createElement("button");
         prevBtn.type = "button"; prevBtn.className = "piece__nav piece__nav--prev";
