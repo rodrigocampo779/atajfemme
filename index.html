@@ -2322,9 +2322,10 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
-  // Vestido Victoria destacado: justo después de las dos primeras.
-  var vicCard = document.getElementById("p-victoria"), liaCard = document.getElementById("p-lia");
-  if(vicCard && liaCard){ vicCard.classList.remove("piece--row-start"); grid.insertBefore(vicCard, liaCard.nextSibling); }
+  // Vestido Victoria va justo después de lo nuevo (New in y Pleasure).
+  var vicCard = document.getElementById("p-victoria");
+  var nuevas = Array.prototype.filter.call(grid.children, function(c){ return c.id === "p-pleasure" || !!c.querySelector(".piece__tag--new"); });
+  if(vicCard && nuevas.length){ vicCard.classList.remove("piece--row-start"); grid.insertBefore(vicCard, nuevas[nuevas.length - 1].nextSibling); }
 
   /* ---------- link directo a un producto (ej. desde Instagram) ---------- */
   var shopFiltersEl = document.getElementById("shopFilters");
