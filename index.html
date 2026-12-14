@@ -2317,9 +2317,11 @@
   }
   window.openXmas = openXmas;
   if((window.XMAS_LAUNCH && Date.now() >= window.XMAS_LAUNCH) || /[?&]xmas=1/.test(location.search)) openXmas();
-  // La más pedida va primera en la tienda, antes que lo nuevo.
-  var topCard = document.getElementById("p-remera-vintage");
-  if(topCard){ topCard.classList.remove("piece--row-start"); grid.insertBefore(topCard, grid.firstChild); }
+  // Las Vintage van primeras en la tienda (remera, top, musculosa), antes que lo nuevo.
+  ["musculosa-vintage","top-vintage","remera-vintage"].forEach(function(id){
+    var c = document.getElementById("p-" + id);
+    if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
+  });
   // Vestido Victoria destacado: justo después de las dos primeras.
   var vicCard = document.getElementById("p-victoria"), liaCard = document.getElementById("p-lia");
   if(vicCard && liaCard){ vicCard.classList.remove("piece--row-start"); grid.insertBefore(vicCard, liaCard.nextSibling); }
