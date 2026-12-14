@@ -2320,6 +2320,9 @@
   // La más pedida va primera en la tienda, antes que lo nuevo.
   var topCard = document.getElementById("p-remera-vintage");
   if(topCard){ topCard.classList.remove("piece--row-start"); grid.insertBefore(topCard, grid.firstChild); }
+  // Vestido Victoria destacado: justo después de las dos primeras.
+  var vicCard = document.getElementById("p-victoria"), liaCard = document.getElementById("p-lia");
+  if(vicCard && liaCard){ vicCard.classList.remove("piece--row-start"); grid.insertBefore(vicCard, liaCard.nextSibling); }
 
   /* ---------- link directo a un producto (ej. desde Instagram) ---------- */
   var shopFiltersEl = document.getElementById("shopFilters");
