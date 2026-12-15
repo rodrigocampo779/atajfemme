@@ -1197,6 +1197,11 @@
       label:"Promo Amelie",
       tiers:[ { qty:2, price:24000 } ],
       card:'<strong>Promo Amelie</strong>2 x $24.000<small>Combinás los colores y talles que quieras. Se aplica sola en el carrito.</small>'
+    },
+    anahi: {
+      label:"Promo Anahí",
+      tiers:[ { qty:2, price:18000 } ],
+      card:'<strong>Promo Anahí</strong>2 x $18.000<small>Combinás los colores y talles que quieras. Se aplica sola en el carrito.</small>'
     }
   };
 
@@ -1418,7 +1423,7 @@
       ]
     },
     {
-      id:"alma", name:"Musculosa Anahí", tag:null, cat:"musculosas",
+      id:"alma", name:"Musculosa Anahí", tag:null, cat:"musculosas", promo:"anahi",
       desc:"Musculosa en tela morley con estampa floral, breteles finos.",
       price:10500, img:"img/p/alma_rosa-e066bab0.jpg",
       alt:"Modelo con Musculosa Anahí floral, breteles rosa", size:"tall",
@@ -2603,11 +2608,13 @@
         ? "Sumá 1 vintage más y llevás las 3 a $33.000 🖤"
         : "Sumá 1 vintage más y armás otro pack de 3 a $33.000 🖤";
     }
-    // aviso de la promo Amelie (si no hay un aviso vintage mostrándose)
-    if(cartPromoNudge.hidden && promoUnits("amelie") % 2 === 1){
-      cartPromoNudge.hidden = false;
-      cartPromoNudge.textContent = "Sumá otro Top Amelie y pagás los 2 a $24.000 🖤";
-    }
+    // avisos de las promos de a 2 (si no hay otro aviso mostrándose)
+    [["amelie","Sumá otro Top Amelie y pagás los 2 a $24.000 🖤"],["anahi","Sumá otra Musculosa Anahí y pagás las 2 a $18.000 🖤"]].forEach(function(n){
+      if(cartPromoNudge.hidden && promoUnits(n[0]) % 2 === 1){
+        cartPromoNudge.hidden = false;
+        cartPromoNudge.textContent = n[1];
+      }
+    });
 
     var zone = fieldZone.value;
     cartShipProgress.hidden = zone === "pickup";
