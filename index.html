@@ -2339,6 +2339,9 @@
   var vicCard = document.getElementById("p-victoria");
   var nuevas = Array.prototype.filter.call(grid.children, function(c){ return c.id === "p-pleasure" || !!c.querySelector(".piece__tag--new"); });
   if(vicCard && nuevas.length){ vicCard.classList.remove("piece--row-start"); grid.insertBefore(vicCard, nuevas[nuevas.length - 1].nextSibling); }
+  // Las Vintage quedan solas arriba: lo que sigue arranca en una fila nueva.
+  var ultimaVintage = document.getElementById("p-musculosa-vintage");
+  if(ultimaVintage && ultimaVintage.nextElementSibling) ultimaVintage.nextElementSibling.classList.add("piece--row-start");
 
   /* ---------- link directo a un producto (ej. desde Instagram) ---------- */
   var shopFiltersEl = document.getElementById("shopFilters");
