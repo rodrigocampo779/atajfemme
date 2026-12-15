@@ -891,6 +891,7 @@
       <div class="filter-cats" id="filterCats" role="group" aria-label="Filtrar por categoría">
         <button type="button" class="pill is-active" data-cat="all">Todos</button>
         <button type="button" class="pill" data-cat="navidad" id="navidadPill" hidden>Fiestas ✨</button>
+        <button type="button" class="pill" data-cat="nuevos">Nuevos ingresos</button>
         <button type="button" class="pill" data-cat="tops">Tops</button>
         <button type="button" class="pill" data-cat="musculosas">Musculosas</button>
         <button type="button" class="pill" data-cat="remeras">Remeras</button>
@@ -2064,7 +2065,7 @@
 
     grid.appendChild(card);
     if(p.xmasNew) card.hidden = true;
-    cardEntries.push({ card:card, cat:p.cat, xmasNew:!!p.xmasNew, onSale:!!p.oldPrice, text:(p.name+" "+p.desc).toLowerCase() });
+    cardEntries.push({ card:card, cat:p.cat, xmasNew:!!p.xmasNew, isNew:p.tag === "New in", onSale:!!p.oldPrice, text:(p.name+" "+p.desc).toLowerCase() });
 
     // Varias fotos del mismo producto: p.gallery = fotos extra después de la principal.
     if(p.gallery && p.gallery.length){
@@ -2392,7 +2393,7 @@
     var q = searchInput.value.trim().toLowerCase();
     var visible = 0;
     cardEntries.forEach(function(entry){
-      var matchesCat = activeCat === "all" || (activeCat === "ofertas" ? entry.onSale : (activeCat === "navidad" ? isXmas(entry) : entry.cat === activeCat));
+      var matchesCat = activeCat === "all" || (activeCat === "ofertas" ? entry.onSale : (activeCat === "navidad" ? isXmas(entry) : (activeCat === "nuevos" ? entry.isNew : entry.cat === activeCat)));
       var matchesQuery = q === "" || entry.text.indexOf(q) !== -1;
       var show = matchesCat && matchesQuery;
       if(entry.xmasNew && !xmasOpen) show = false;
