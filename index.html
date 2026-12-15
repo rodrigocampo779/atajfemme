@@ -2332,6 +2332,9 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
+  // Vestido Lia baja al final de lo nuevo (quedan pocas unidades).
+  var liaCard = document.getElementById("p-lia"), finNuevo = document.getElementById("p-pleasure");
+  if(liaCard && finNuevo){ liaCard.classList.remove("piece--row-start"); grid.insertBefore(liaCard, finNuevo.nextSibling); }
   // Vestido Victoria va justo después de lo nuevo (New in y Pleasure).
   var vicCard = document.getElementById("p-victoria");
   var nuevas = Array.prototype.filter.call(grid.children, function(c){ return c.id === "p-pleasure" || !!c.querySelector(".piece__tag--new"); });
