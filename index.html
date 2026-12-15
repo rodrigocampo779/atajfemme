@@ -1192,6 +1192,11 @@
       label:"Promo Vintage",
       tiers:[ { qty:3, price:33000 }, { qty:2, price:24000 } ],
       card:'<strong>Promo Vintage</strong>2 x $24.000 · 3 x $33.000<small>Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</small>'
+    },
+    amelie: {
+      label:"Promo Amelie",
+      tiers:[ { qty:2, price:24000 } ],
+      card:'<strong>Promo Amelie</strong>2 x $24.000<small>Combinás los colores y talles que quieras. Se aplica sola en el carrito.</small>'
     }
   };
 
@@ -1358,7 +1363,7 @@
       ]
     },
     {
-      id:"amelie", name:"Top Amelie", tag:null, cat:"tops",
+      id:"amelie", name:"Top Amelie", tag:null, cat:"tops", promo:"amelie",
       desc:"Musculosa en tela morley con puntilla y 2 botones al frente.",
       price:14000, img:"img/p/amelie_modelo-5b2f0485.jpg",
       alt:"Modelo con Top Amelie negro con puntilla y botones", size:"tall",
@@ -2554,12 +2559,11 @@
       units.sort(function(a,b){ return b - a; });
       var priceFor = {};
       promo.tiers.forEach(function(t){ priceFor[t.qty] = t.price; });
-      var threes = Math.floor(units.length / 3);
-      var rest = units.length % 3;
-      var twos = rest === 2 ? 1 : 0;
+      var threes = priceFor[3] ? Math.floor(units.length / 3) : 0;
+      var twos = priceFor[3] ? (units.length % 3 === 2 ? 1 : 0) : Math.floor(units.length / 2);
       var packed = units.slice(0, threes * 3 + twos * 2);
       var normal = packed.reduce(function(s,v){ return s + v; }, 0);
-      var discount = normal - (threes * priceFor[3] + twos * priceFor[2]);
+      var discount = normal - (threes * (priceFor[3] || 0) + twos * priceFor[2]);
       if(discount > 0) result.push({ label:promo.label, units:units.length, discount:discount });
     });
     return result;
@@ -2598,6 +2602,11 @@
       cartPromoNudge.textContent = units === 2
         ? "Sumá 1 vintage más y llevás las 3 a $33.000 🖤"
         : "Sumá 1 vintage más y armás otro pack de 3 a $33.000 🖤";
+    }
+    // aviso de la promo Amelie (si no hay un aviso vintage mostrándose)
+    if(cartPromoNudge.hidden && promoUnits("amelie") % 2 === 1){
+      cartPromoNudge.hidden = false;
+      cartPromoNudge.textContent = "Sumá otro Top Amelie y pagás los 2 a $24.000 🖤";
     }
 
     var zone = fieldZone.value;
