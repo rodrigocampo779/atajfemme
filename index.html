@@ -1651,6 +1651,13 @@
       sizes:["M"], colors:null, size:"tall"
     },
     {
+      id:"ines", name:"Vestido Inés", tag:"New in", cat:"vestidos", xmasNew:true,
+      desc:"Vestido de mesh con doble tela, bordado y terminación con volados.",
+      price:31000, img:"img/p/ines-65e87a11.jpg",
+      alt:"Modelo con Vestido Inés negro de mesh bordado con volados",
+      sizes:["S","M"], colors:null, size:"tall"
+    },
+    {
       id:"may", name:"Vestido May", tag:"New in", cat:"vestidos", xmasNew:true,
       desc:"Vestido lencero de satén, de corte recto, con encaje y abertura lateral. Elegí primero el color.",
       price:26000, img:"img/p/may-14cee11c.jpg",
@@ -1775,6 +1782,7 @@
      Una prenda que figura acá vende solo lo que dice: el carrito no deja pasar de ese número y los
      talles con 0 (o sin cargar) se ven tachados. Las prendas que no figuran siguen como antes. */
   var STOCK = {
+    "ines": { "|S":1, "|M":1 },
     "may": { "Negro|S":1, "Negro|M":1, "Negro|L":1, "Blanco|S":1, "Blanco|M":1, "Blanco|L":1 },
     "remera-vintage": {
       "Azul y rojo|S":1, "Azul y rojo|L":2,
@@ -2310,9 +2318,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["may","joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["ines","may","joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["may","lia","joaquina","eloise","erika","aisha","inna"];
+  var XMAS_NEW = ["ines","may","lia","joaquina","eloise","erika","aisha","inna"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
