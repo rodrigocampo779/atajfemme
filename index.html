@@ -1651,6 +1651,17 @@
       sizes:["M"], colors:null, size:"tall"
     },
     {
+      id:"may", name:"Vestido May", tag:"New in", cat:"vestidos", xmasNew:true,
+      desc:"Vestido lencero de satén con encaje y abertura lateral. Elegí primero el color.",
+      price:26000, img:"img/p/may-14cee11c.jpg",
+      alt:"Vestido May lencero de satén con encaje, en negro y blanco, en percha",
+      variants:[
+        { color:"Negro",  sizes:["S","M","L"], img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y blanco, en percha" },
+        { color:"Blanco", sizes:["S","M","L"], img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y blanco, en percha" }
+      ],
+      size:"tall"
+    },
+    {
       id:"joaquina", name:"Short Joaquina", tag:"New in", cat:"shorts", xmasNew:true,
       desc:"Short de cotton con puntilla y elástico en la cintura.",
       price:16000, img:"img/p/joaquina-36d6e9d4.jpg",
@@ -1759,6 +1770,7 @@
      Una prenda que figura acá vende solo lo que dice: el carrito no deja pasar de ese número y los
      talles con 0 (o sin cargar) se ven tachados. Las prendas que no figuran siguen como antes. */
   var STOCK = {
+    "may": { "Negro|S":1, "Negro|M":1, "Negro|L":1, "Blanco|S":1, "Blanco|M":1, "Blanco|L":1 },
     "remera-vintage": {
       "Azul y rojo|S":1, "Azul y rojo|L":2,
       "Celeste|S":1, "Celeste|M":4,
@@ -2293,9 +2305,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["may","joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["lia","joaquina","eloise","erika","aisha","inna"];
+  var XMAS_NEW = ["may","lia","joaquina","eloise","erika","aisha","inna"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
