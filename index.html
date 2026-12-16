@@ -2359,9 +2359,9 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
-  // Vestido Lupe y Vestido Victoria van justo después del Inna.
+  // Vestidos Lupe, Victoria y Luciana van justo después del Inna.
   var ref = document.getElementById("p-inna");
-  ["lupe","victoria"].forEach(function(id){
+  ["lupe","victoria","luciana"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
   });
