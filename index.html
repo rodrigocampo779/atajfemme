@@ -1783,7 +1783,7 @@
   var FLASH = {
     start: Date.UTC(2026,11,20,15,0,0),   // domingo 20/12 a las 12:00
     end:   Date.UTC(2026,11,21,3,0,0),    // domingo 20/12 a las 24:00
-    prices: { "amelie":11000, "top-vintage":11500 }
+    prices: { "top-vintage":11500, "alma":8500, "ambar":10500 }
   };
   // en la copia local se puede previsualizar con ?flash=1
   var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
@@ -2678,7 +2678,7 @@
     }
     // avisos de las promos de a 2 (si no hay otro aviso mostrándose)
     [["amelie","Sumá otro Top Amelie y pagás los 2 a $24.000 🖤"],["anahi","Sumá otra Musculosa Anahí y pagás las 2 a $18.000 🖤"]].forEach(function(n){
-      if(!(flashOn && n[0] === "amelie") && cartPromoNudge.hidden && promoUnits(n[0]) % 2 === 1){
+      if(!(flashOn && FLASH.prices[n[0] === "anahi" ? "alma" : n[0]]) && cartPromoNudge.hidden && promoUnits(n[0]) % 2 === 1){
         cartPromoNudge.hidden = false;
         cartPromoNudge.textContent = n[1];
       }
