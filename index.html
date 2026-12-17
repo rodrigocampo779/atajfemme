@@ -1778,6 +1778,31 @@
     }
   ];
 
+  /* ---------- flash sale: se activa y se apaga sola ----------
+     Hora de Argentina = UTC-3. Para otra flash, cambiar fechas y precios. */
+  var FLASH = {
+    start: Date.UTC(2026,11,20,15,0,0),   // domingo 20/12 a las 12:00
+    end:   Date.UTC(2026,11,21,3,0,0),    // domingo 20/12 a las 24:00
+    prices: { "amelie":11000, "top-vintage":11500, "musculosa-vintage":11500 }
+  };
+  // en la copia local se puede previsualizar con ?flash=1
+  var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
+    (location.hostname === "localhost" && /[?&]flash=1/.test(location.search));
+  if(flashOn){
+    PRODUCTS.forEach(function(p){
+      if(!FLASH.prices[p.id]) return;
+      p.oldPrice = p.price; p.price = FLASH.prices[p.id]; p.tag = "⚡ Flash"; p.flash = true;
+    });
+  }
+  // si la página quedó abierta, se actualiza sola al empezar y al terminar (salvo con el carrito abierto)
+  [FLASH.start, FLASH.end].forEach(function(t){
+    var ms = t - Date.now();
+    if(ms > 0 && ms < 2147483647) setTimeout(function(){
+      var d = document.getElementById("cartDrawer");
+      if(!d || !d.classList.contains("is-open")) location.reload();
+    }, ms);
+  });
+
   /* ---------- stock real (se carga a mano) ----------
      STOCK["id-de-la-prenda"]["Color|Talle"] = unidades   (sin color: "|Talle")
      Una prenda que figura acá vende solo lo que dice: el carrito no deja pasar de ese número y los
@@ -2070,8 +2095,12 @@
       }
     }
 
-    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Oferta":"piece__tag--offer", "New in":"piece__tag--new" };
+    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Oferta":"piece__tag--offer", "⚡ Flash":"piece__tag--offer", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
+    var promoCard = p.promo ? PROMOS[p.promo].card : "";
+    if(p.flash) promoCard = p.promo === "vintage"
+      ? '<strong>Promo Vintage</strong>3 x $33.000<small>Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</small>'
+      : "";
 
     card.innerHTML =
       '<div class="piece__frame">'+
@@ -2083,7 +2112,7 @@
       '<div class="piece__body">'+
         '<div class="piece__head"><h3>'+p.name+'</h3><span class="piece__price">'+(p.oldPrice ? '<span class="piece__price-old">'+fmt(p.oldPrice)+'</span> ' : '')+fmt(p.price)+'</span></div>'+
         '<p class="piece__desc">'+p.desc+'</p>'+
-        (p.promo ? '<p class="piece__promo">'+PROMOS[p.promo].card+'</p>' : '')+
+        (promoCard ? '<p class="piece__promo">'+promoCard+'</p>' : '')+
         '<div class="piece__variants">'+sizesHTML+colorsHTML+'</div>'+
         measuresHTML+
         '<button type="button" class="btn btn--add" data-add="'+p.id+'">Agregar al carrito</button>'+
@@ -2491,6 +2520,8 @@
   cart = cart.filter(function(i){
     var max = maxUnits(i.id, i.color, i.size);
     if(max <= 0) return false;
+    var prod = PRODUCTS.filter(function(x){ return x.id === i.id; })[0];
+    if(prod) i.price = prod.price;
     if(i.qty > max) i.qty = max;
     return true;
   });
@@ -2598,9 +2629,14 @@
       promo.tiers.forEach(function(t){ priceFor[t.qty] = t.price; });
       var threes = priceFor[3] ? Math.floor(units.length / 3) : 0;
       var twos = priceFor[3] ? (units.length % 3 === 2 ? 1 : 0) : Math.floor(units.length / 2);
-      var packed = units.slice(0, threes * 3 + twos * 2);
-      var normal = packed.reduce(function(s,v){ return s + v; }, 0);
-      var discount = normal - (threes * (priceFor[3] || 0) + twos * priceFor[2]);
+      var next = 0, discount = 0;
+      var pack = function(n){
+        var sum = 0;
+        for(var k = 0; k < n; k++) sum += units[next++];
+        discount += Math.max(0, sum - priceFor[n]);
+      };
+      for(var a = 0; a < threes; a++) pack(3);
+      for(var b = 0; b < twos; b++) pack(2);
       if(discount > 0) result.push({ label:promo.label, units:units.length, discount:discount });
     });
     return result;
@@ -2630,7 +2666,7 @@
   function updateNudges(amount){
     var units = promoUnits("vintage");
     var rest = units % 3;
-    cartPromoNudge.hidden = units === 0 || rest === 0;
+    cartPromoNudge.hidden = units === 0 || rest === 0 || (flashOn && rest === 1);
     if(rest === 1){
       cartPromoNudge.textContent = units === 1
         ? "Sumá otra prenda vintage y pagás las 2 a $24.000 🖤"
@@ -2642,7 +2678,7 @@
     }
     // avisos de las promos de a 2 (si no hay otro aviso mostrándose)
     [["amelie","Sumá otro Top Amelie y pagás los 2 a $24.000 🖤"],["anahi","Sumá otra Musculosa Anahí y pagás las 2 a $18.000 🖤"]].forEach(function(n){
-      if(cartPromoNudge.hidden && promoUnits(n[0]) % 2 === 1){
+      if(!(flashOn && n[0] === "amelie") && cartPromoNudge.hidden && promoUnits(n[0]) % 2 === 1){
         cartPromoNudge.hidden = false;
         cartPromoNudge.textContent = n[1];
       }
