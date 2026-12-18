@@ -900,7 +900,7 @@
         <button type="button" class="pill" data-cat="bodies">Bodies</button>
         <button type="button" class="pill" data-cat="vestidos">Vestidos</button>
         <button type="button" class="pill" data-cat="faldas">Faldas</button>
-        <button type="button" class="pill" data-cat="ofertas">Ofertas</button>
+        <button type="button" class="pill" data-cat="ofertas">Gangas</button>
       </div>
       <div class="search-field" id="searchField">
         <input type="search" id="searchInput" placeholder="Buscar por nombre..." aria-label="Buscar por nombre">
@@ -1559,9 +1559,9 @@
       sizes:["34","36"], colors:null, size:"tall"
     },
     {
-      id:"helena", name:"Musculosa Helena", tag:null, oneOnly:true, cat:"musculosas",
+      id:"helena", name:"Musculosa Helena", tag:"Ganga", oneOnly:true, cat:"musculosas",
       desc:"Musculosa en tela morley con estampa floral celeste.",
-      price:7000, img:"img/p/helena_maniqui-52ba7603.jpg",
+      price:7000, oldPrice:10500, img:"img/p/helena_maniqui-52ba7603.jpg",
       alt:"Musculosa Helena celeste con flores, en maniquí",
       measures:{
         S:{ "Contorno de pecho":"60cm (se estira hasta 84cm)", "Largo":"38cm" }
@@ -1593,9 +1593,9 @@
       sizes:["L"], colors:null, size:"tall"
     },
     {
-      id:"scott", name:"Musculosa Scott", tag:null, oneOnly:true, cat:"musculosas",
+      id:"scott", name:"Musculosa Scott", tag:"Ganga", oneOnly:true, cat:"musculosas",
       desc:"Musculosa en tela Ribb con estampa Scottsdale.",
-      price:14000, img:"img/p/scott_modelo-445e5fd5.jpg",
+      price:11500, oldPrice:14000, img:"img/p/scott_modelo-445e5fd5.jpg",
       alt:"Modelo con Musculosa Scott negra con estampa Scottsdale",
       measures:{
         S:{ "Contorno de pecho":"66cm (se estira hasta 96cm)", "Largo":"48cm" }
@@ -1629,7 +1629,7 @@
       ]
     },
     {
-      id:"liz", name:"Remera Liz", tag:"Oferta", cat:"remeras",
+      id:"liz", name:"Remera Liz", tag:"Ganga", cat:"remeras",
       desc:"Remera manga larga con escote en V y detalle de puntilla.",
       price:10000, oldPrice:13500, img:"img/p/liz-58f09ee5.jpg",
       alt:"Modelo con Remera Liz chocolate, manga larga",
@@ -1641,7 +1641,7 @@
       sizes:["S","M","L"], colors:null, size:"tall"
     },
     {
-      id:"carola", name:"Minifalda Carola", tag:"Oferta", cat:"faldas",
+      id:"carola", name:"Minifalda Carola", tag:"Ganga", cat:"faldas",
       desc:"Minifalda escocesa en tela de paño con botones al frente.",
       price:8000, oldPrice:10000, img:"img/p/carola-b0eabc5e.jpg",
       alt:"Minifalda Carola verde escocesa con botones",
@@ -2096,7 +2096,7 @@
       }
     }
 
-    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Oferta":"piece__tag--offer", "⚡ Flash":"piece__tag--offer", "New in":"piece__tag--new" };
+    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash":"piece__tag--offer", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
     if(p.flash) promoCard = p.promo === "vintage"
