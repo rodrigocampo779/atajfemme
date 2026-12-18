@@ -2407,6 +2407,9 @@
     var c = document.getElementById("p-" + id);
     if(c && trasEloise){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasEloise.nextSibling); trasEloise = c; }
   });
+  // Top Charlotte va justo antes del Eloise.
+  var charl = document.getElementById("p-charlotte"), elo = document.getElementById("p-eloise");
+  if(charl && elo){ charl.classList.remove("piece--row-start"); grid.insertBefore(charl, elo); }
   // Las Vintage quedan solas arriba: lo que sigue arranca en una fila nueva.
   var ultimaVintage = document.getElementById("p-musculosa-vintage");
   if(ultimaVintage && ultimaVintage.nextElementSibling) ultimaVintage.nextElementSibling.classList.add("piece--row-start");
