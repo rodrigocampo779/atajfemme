@@ -447,6 +447,7 @@
     box-shadow:0 4px 14px -4px rgba(255,141,161,.6);
   }
   .piece__tag--bestseller::before{ content:"★"; font-size:.75em; }
+  .piece__tag-heart{ color:var(--rose); margin-left:.3rem; }
   .piece__tag--limited{
     background:var(--ink); color:var(--bone); border:1px solid var(--bone);
   }
@@ -2114,7 +2115,7 @@
     card.innerHTML =
       '<div class="piece__frame">'+
         '<img class="piece__photo" src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
-        (ultimaTalle ? '<span class="piece__tag piece__tag--limited">'+ultimaPalabra+' en '+ultimaTalle+'</span>' : (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : ''))+
+        (ultimaTalle ? '<span class="piece__tag piece__tag--limited">'+ultimaPalabra+' en '+ultimaTalle+'<span class="piece__tag-heart" aria-hidden="true">\u2665\uFE0E</span></span>' : (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : ''))+
         '<button type="button" class="piece__share" aria-label="Copiar enlace del producto"><svg class="hw"><use href="#icon-link"/></svg></button>'+
         '<span class="piece__zoom" aria-hidden="true"><svg class="hw"><use href="#icon-expand"/></svg></span>'+
       '</div>'+
