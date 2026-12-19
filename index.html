@@ -744,6 +744,8 @@
   }
   .drawer__fields select{ appearance:none; cursor:pointer; }
   .drawer__fields input::placeholder{ color:var(--bone-dim); }
+  .drawer__fields .is-missing{ border-color:var(--rose); box-shadow:0 0 0 2px var(--rose); }
+  .drawer__error{ margin:0 0 .6rem; font-size:.82rem; font-weight:700; color:var(--rose); }
   .drawer__fields input:focus, .drawer__fields select:focus{ outline:2px solid var(--rose); outline-offset:1px; }
   .drawer__ship-hint{ font-family:var(--font-gothic); font-size:1rem; font-weight:400; color:var(--rose); margin-top:-.3rem; }
 
@@ -1091,9 +1093,9 @@
   <div class="drawer__scroll">
   <div class="drawer__body" id="drawerBody"></div>
   <div class="drawer__fields" id="drawerFields" hidden>
-    <input type="text" id="fieldName" placeholder="Tu nombre">
+    <input type="text" id="fieldName" placeholder="Tu nombre (obligatorio)" autocomplete="name">
     <select id="fieldZone">
-      <option value="" selected>¿Cómo recibís tu pedido?</option>
+      <option value="" selected>¿Cómo recibís tu pedido? (obligatorio)</option>
       <option value="pickup">Retiro sin cargo — Ramos Mejía</option>
       <option value="caba">Envío a CABA — $4.500</option>
       <option value="zona1">Zona 1 (Avellaneda, Lanús, Lomas de Zamora, Vicente López, San Isidro, Matanza Norte, San Martín, Tres de Febrero, Morón, Hurlingham, Ituzaingó) — $5.600</option>
@@ -1120,6 +1122,7 @@
     <div class="totals totals--sub" id="cartPromoRow" hidden><span id="cartPromoLabel">Promo</span><span id="cartPromo"></span></div>
     <div class="totals totals--sub"><span>Envío</span><span id="cartShipping">Elegí cómo recibís tu pedido</span></div>
     <div class="totals"><span>Total</span><span id="cartTotal">$0</span></div>
+    <p class="drawer__error" id="checkoutError" role="alert" hidden></p>
     <button class="btn btn--primary btn--block" id="checkoutBtn" disabled>
       <svg class="hw"><use href="#heart-wire"/></svg>
       Finalizar por WhatsApp
@@ -2764,9 +2767,31 @@
 
   fieldZone.addEventListener("change", updateTotals);
 
+  // Sin nombre y forma de entrega no se abre WhatsApp.
+  var fieldName = document.getElementById("fieldName");
+  var checkoutError = document.getElementById("checkoutError");
+  function missingFields(){
+    var out = [];
+    if(!fieldName.value.trim()) out.push({ el:fieldName, text:"tu nombre" });
+    if(!fieldZone.value) out.push({ el:fieldZone, text:"cómo recibís el pedido" });
+    return out;
+  }
+  function showMissing(list){
+    [fieldName, fieldZone].forEach(function(el){ el.classList.remove("is-missing"); el.removeAttribute("aria-invalid"); });
+    list.forEach(function(m){ m.el.classList.add("is-missing"); m.el.setAttribute("aria-invalid", "true"); });
+    checkoutError.hidden = !list.length;
+    checkoutError.textContent = list.length ? "Para hacer el pedido completá " + list.map(function(m){ return m.text; }).join(" y ") + " 🖤" : "";
+  }
+  [fieldName, fieldZone].forEach(function(el){
+    el.addEventListener(el === fieldZone ? "change" : "input", function(){ if(!checkoutError.hidden) showMissing(missingFields()); });
+  });
+
   checkoutBtn.addEventListener("click", function(){
     if(cart.length === 0) return;
-    var name = document.getElementById("fieldName").value.trim();
+    var missing = missingFields();
+    showMissing(missing);
+    if(missing.length){ missing[0].el.scrollIntoView({ block:"center" }); missing[0].el.focus({ preventScroll:true }); return; }
+    var name = fieldName.value.trim();
     var loc = document.getElementById("fieldLocation").value.trim();
     var zip = document.getElementById("fieldZip").value.trim();
     var totals = updateTotals();
