@@ -2098,13 +2098,13 @@
 
     var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash":"piece__tag--offer", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
-    // Cartel "Última en S" / "Últimas en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
-    var ultimaTalle = "", ultimaPalabra = "Última";
+    // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
+    var ultimaTalle = "", ultimaPalabra = "Último";
     if(["ines","inna","lupe","charlotte","lia"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
-        if(STOCK[p.id][quedan[0]] === 2 && p.id !== "lia") ultimaPalabra = "Últimas";   // el Lia dice "Última" a pedido
+        if(STOCK[p.id][quedan[0]] === 2 && p.id !== "lia") ultimaPalabra = "Últimos";   // el Lia dice "Último" a pedido
       }
     }
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
