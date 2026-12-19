@@ -2370,15 +2370,15 @@
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
   });
-  // Después del Short Joaquina: Short Bianca, Falda Erika, Minifalda Aisha y los bodies.
+  // Después del Short Joaquina: Short Bianca, Falda Erika y Minifalda Aisha.
   var trasJoaquina = document.getElementById("p-joaquina");
-  ["bianca","erika","aisha","aurora","anya","emilia"].forEach(function(id){
+  ["bianca","erika","aisha"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasJoaquina){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasJoaquina.nextSibling); trasJoaquina = c; }
   });
-  // Al lado del Eloise: Top Nuria, Musculosa Rosario, Top Amelie, Top Rihanna, Top Ámbar y Top Luna.
+  // Al lado del Eloise: Top Nuria, Musculosa Rosario, Top Amelie, Top Rihanna, Top Ámbar, Top Luna y después los bodies.
   var trasEloise = document.getElementById("p-eloise");
-  ["nuria","rosario","amelie","rihanna","ambar","luna"].forEach(function(id){
+  ["nuria","rosario","amelie","rihanna","ambar","luna","aurora","anya","emilia"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasEloise){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasEloise.nextSibling); trasEloise = c; }
   });
