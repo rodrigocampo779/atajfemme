@@ -2103,7 +2103,7 @@
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
-        if(STOCK[p.id][quedan[0]] === 2) ultimaPalabra = "Últimas";
+        if(STOCK[p.id][quedan[0]] === 2 && p.id !== "lia") ultimaPalabra = "Últimas";   // el Lia dice "Última" a pedido
       }
     }
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
