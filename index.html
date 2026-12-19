@@ -558,6 +558,20 @@
   }
   .piece__promo strong{ display:block; margin-bottom:.15rem; font-family:var(--font-gothic); font-weight:400; font-size:1.25rem; letter-spacing:.02em; line-height:1.1; }
   .piece__promo small{ display:block; margin-top:.2rem; font-size:.73rem; font-weight:500; color:#7a2a49; }
+  .promo-short{ display:none; }
+  /* celular: descripción en 2 líneas (se abre al tocarla) y promo compacta */
+  @media (max-width:620px){
+    .piece__desc{ font-size:.78rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; cursor:pointer; }
+    .piece__desc.is-open{ display:block; }
+    .piece__promo{ margin:.5rem 0 .2rem; padding:.4rem .55rem; border-radius:10px; font-size:.72rem; }
+    .piece__promo strong{ font-size:1rem; margin-bottom:0; }
+    .piece__promo small{ display:none; }
+    .piece__promo small.has-short{ display:block; font-size:.66rem; margin-top:.1rem; }
+    .promo-long{ display:none; }
+    .promo-short{ display:inline; }
+    #shopFilters, #filterCats{ gap:.3rem; }
+    #shopFilters .pill{ padding:.4rem .5rem; }
+  }
 
   .pillrow{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem; }
   .pillrow-label{ font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--bone-dim); width:100%; margin-top:.7rem; }
@@ -893,6 +907,7 @@
         <button type="button" class="pill is-active" data-cat="all">Todos</button>
         <button type="button" class="pill" data-cat="navidad" id="navidadPill" hidden>Fiestas ✨</button>
         <button type="button" class="pill" data-cat="nuevos">New in</button>
+        <button type="button" class="pill" data-cat="ofertas">Gangas</button>
         <button type="button" class="pill" data-cat="tops">Tops</button>
         <button type="button" class="pill" data-cat="musculosas">Musculosas</button>
         <button type="button" class="pill" data-cat="remeras">Remeras</button>
@@ -901,7 +916,6 @@
         <button type="button" class="pill" data-cat="bodies">Bodies</button>
         <button type="button" class="pill" data-cat="vestidos">Vestidos</button>
         <button type="button" class="pill" data-cat="faldas">Faldas</button>
-        <button type="button" class="pill" data-cat="ofertas">Gangas</button>
       </div>
       <div class="search-field" id="searchField">
         <input type="search" id="searchInput" placeholder="Buscar por nombre..." aria-label="Buscar por nombre">
@@ -1194,7 +1208,7 @@
     vintage: {
       label:"Promo Vintage",
       tiers:[ { qty:3, price:33000 }, { qty:2, price:24000 } ],
-      card:'<strong>Promo Vintage</strong>2 x $24.000 · 3 x $33.000<small>Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</small>'
+      card:'<strong>Promo Vintage</strong>2 x $24.000 · 3 x $33.000<small class="has-short"><span class="promo-long">Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</span><span class="promo-short">Combinables entre sí</span></small>'
     },
     amelie: {
       label:"Promo Amelie",
@@ -2085,7 +2099,7 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
     if(p.flash) promoCard = p.promo === "vintage"
-      ? '<strong>Promo Vintage</strong>3 x $33.000<small>Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</small>'
+      ? '<strong>Promo Vintage</strong>3 x $33.000<small class="has-short"><span class="promo-long">Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</span><span class="promo-short">Combinables entre sí</span></small>'
       : "";
 
     card.innerHTML =
@@ -2392,6 +2406,11 @@
   // Las Vintage quedan solas arriba: lo que sigue arranca en una fila nueva.
   var ultimaVintage = document.getElementById("p-musculosa-vintage");
   if(ultimaVintage && ultimaVintage.nextElementSibling) ultimaVintage.nextElementSibling.classList.add("piece--row-start");
+
+  // En el celu la descripción se corta en 2 líneas: al tocarla se abre.
+  grid.addEventListener("click", function(e){
+    if(e.target.classList && e.target.classList.contains("piece__desc")) e.target.classList.toggle("is-open");
+  });
 
   /* ---------- link directo a un producto (ej. desde Instagram) ---------- */
   var shopFiltersEl = document.getElementById("shopFilters");
