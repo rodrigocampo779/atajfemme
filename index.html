@@ -442,6 +442,8 @@
     padding:.3rem .75rem; border-radius:999px;
     display:inline-flex; align-items:center; gap:.3rem;
   }
+  .piece__tag--flash{ background:#e6007e; color:#fff; font-size:1.3rem; padding:.42rem 1rem; white-space:nowrap; border:2px solid #fff; box-shadow:0 6px 20px -4px rgba(230,0,126,.85); }
+  @media (max-width:620px){ .piece__tag--flash{ font-size:1.12rem; left:.5rem; bottom:.5rem; padding:.36rem .7rem; } }
   .piece__tag--bestseller{
     background:linear-gradient(135deg,#ffd6e6,#FF8DA1); color:#5e1a34;
     box-shadow:0 4px 14px -4px rgba(255,141,161,.6);
@@ -2083,7 +2085,7 @@
       }
     }
 
-    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash Sale":"piece__tag--offer", "New in":"piece__tag--new" };
+    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash Sale":"piece__tag--flash", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
