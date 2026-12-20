@@ -1786,8 +1786,13 @@
   var FLASH = {
     start: Date.UTC(2026,11,20,15,0,0),   // domingo 20/12 a las 12:00
     end:   Date.UTC(2026,11,21,3,0,0),    // domingo 20/12 a las 24:00
-    prices: { "top-vintage":11500, "alma":8500, "ambar":10500 }
+    prices: { "top-vintage":11500, "alma":8500, "ambar":10500, "amelie":11000 }
   };
+  // Las prendas de la flash quedan sin combo desde ya y hasta que termine; después vuelve solo.
+  if(Date.now() < FLASH.end){
+    PRODUCTS.forEach(function(p){ if(FLASH.prices[p.id]) delete p.promo; });
+    PROMOS.vintage.card = PROMOS.vintage.card.replace("Musculosa, Top y Remera Vintage", "Musculosa y Remera Vintage");
+  }
   // en la copia local se puede previsualizar con ?flash=1
   var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
     (location.hostname === "localhost" && /[?&]flash=1/.test(location.search));
