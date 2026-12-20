@@ -1762,22 +1762,6 @@
         { color:"Chocolate", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" }
       ],
       size:"tall"
-    },
-    {
-      id:"inna", name:"Vestido Inna", tag:"New in", cat:"vestidos", xmasNew:true,
-      desc:"Vestido largo de morley (97% algodón, 3% lycra) con espalda descubierta.",
-      price:20500, img:"img/p/inna_negro-94c2ad1c.jpg",
-      alt:"Modelo con Vestido Inna negro largo de morley con espalda descubierta",
-      measures:{
-        "M/L":{ "Contorno de pecho":"72cm (se estira hasta 108cm)", "Contorno de cintura":"66cm (se estira hasta 98cm)", "Largo":"118cm" }
-      },
-      sizeOrder:["S/M","M/L"],
-      gallery:[
-        { img:"img/p/inna_negro_espalda-baed1375.jpg", alt:"Vestido Inna negro en maniquí, de espalda, con espalda abierta y tajo" },
-        { img:"img/p/inna_negro_maniqui-fd9eb55c.jpg", alt:"Vestido Inna negro en maniquí, de frente" }
-      ],
-      sizes:["M/L"], colors:null,
-      size:"tall"
     }
   ];
 
@@ -1883,7 +1867,6 @@
     "nuria": { "|S/M":3, "|M/L":2 },
     "joaquina": { "|S/M":2, "|M/L":2 },
     "kind": {},
-    "inna": { "|M/L":1 },
     "aisha": { "Negro|M":2, "Blanco|M":1, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2 },
     "lia": { "|M":2 },
@@ -2396,8 +2379,8 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
-  // Vestidos Lupe, Victoria y Luciana van justo después del Inna.
-  var ref = document.getElementById("p-inna");
+  // Vestidos Lupe, Victoria y Luciana van justo después del Lia.
+  var ref = document.getElementById("p-lia");
   ["lupe","victoria","luciana"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
