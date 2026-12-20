@@ -1797,7 +1797,7 @@
   if(flashOn){
     PRODUCTS.forEach(function(p){
       if(!FLASH.prices[p.id]) return;
-      p.oldPrice = p.price; p.price = FLASH.prices[p.id]; p.tag = "⚡ Flash"; p.flash = true;
+      p.oldPrice = p.price; p.price = FLASH.prices[p.id]; p.tag = "⚡ Flash Sale"; p.flash = true;
     });
   }
   // si la página quedó abierta, se actualiza sola al empezar y al terminar (salvo con el carrito abierto)
@@ -2100,7 +2100,7 @@
       }
     }
 
-    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash":"piece__tag--offer", "New in":"piece__tag--new" };
+    var TAG_STYLES = { "La más vendida":"piece__tag--bestseller", "Más vendida":"piece__tag--bestseller", "La más pedida":"piece__tag--bestseller", "Edición limitada":"piece__tag--limited", "Ganga":"piece__tag--offer", "⚡ Flash Sale":"piece__tag--offer", "New in":"piece__tag--new" };
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
