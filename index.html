@@ -950,7 +950,7 @@
       <li class="howto-step">
         <span class="howto-step__num">2</span>
         <h3>Agregala al carrito</h3>
-        <p>Sumá todas las que quieras.</p>
+        <p>Sumá todas las que quieras. Las promos, como la Promo Vintage, se aplican solas.</p>
       </li>
       <li class="howto-step">
         <span class="howto-step__num">3</span>
@@ -1788,9 +1788,9 @@
     end:   Date.UTC(2026,11,21,3,0,0),    // domingo 20/12 a las 24:00
     prices: { "top-vintage":11500, "alma":8500, "ambar":10500, "amelie":11000 }
   };
-  // Combos desactivados a pedido (20/12). Para volver a activarlos, poner true.
-  var COMBOS_ACTIVOS = false;
-  if(!COMBOS_ACTIVOS) PRODUCTS.forEach(function(p){ delete p.promo; });
+  // Combos a pedido (20/12): solo quedan el de Remera y el de Musculosa Vintage, entre ellas.
+  PRODUCTS.forEach(function(p){ if(p.id !== "remera-vintage" && p.id !== "musculosa-vintage") delete p.promo; });
+  PROMOS.vintage.card = PROMOS.vintage.card.replace("Musculosa, Top y Remera Vintage", "Musculosa y Remera Vintage");
   // en la copia local se puede previsualizar con ?flash=1
   var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
     (location.hostname === "localhost" && /[?&]flash=1/.test(location.search));
