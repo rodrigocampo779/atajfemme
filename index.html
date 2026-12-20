@@ -1719,19 +1719,6 @@
       size:"tall"
     },
     {
-      id:"lia", name:"Vestido Lia", tag:"New in", cat:"vestidos", xmasNew:true,
-      desc:"Vestido mesh con puntilla y breteles finos, con estampa floral.",
-      price:28000, img:"img/p/lia_puesto-69b1a706.jpg",
-      alt:"Vestido Lia mesh con estampa floral y puntilla, puesto",
-      gallery:[ { img:"img/p/lia_piso-e0d0640e.jpg", alt:"Vestido Lia mesh con estampa floral y puntilla, sobre el piso" } ],
-      measures:{
-        S:{ "Contorno de cintura":"72cm", "Largo (desde las tiras)":"86cm" },
-        M:{ "Contorno de cintura":"76cm", "Largo (desde las tiras)":"88cm" },
-        L:{ "Contorno de cintura":"80cm", "Largo (desde las tiras)":"90cm" }
-      },
-      sizes:["S","M","L"], colors:null, size:"tall"
-    },
-    {
       id:"erika", name:"Falda Erika", tag:"New in", cat:"faldas", xmasNew:true,
       desc:"Falda mini de satén negro con puntilla y abertura.",
       price:15000, img:"img/p/erika-929e4af6.jpg",
@@ -1871,7 +1858,6 @@
     "kind": {},
     "aisha": { "Negro|M":2, "Blanco|M":1, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2 },
-    "lia": { "|M":1 },
     "eloise": { "Blanco|S":1, "Blanco|M":1, "Blanco|L":1, "Negro|S":2, "Negro|M":2, "Negro|L":2 },
     "rosario": {
       "Negro|M":1, "Negro|L":1,
@@ -2089,11 +2075,11 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
-    if(["ines","inna","lupe","charlotte","lia","rihanna"].indexOf(p.id) !== -1 && STOCK[p.id]){
+    if(["ines","inna","lupe","charlotte","rihanna"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
-        if(STOCK[p.id][quedan[0]] === 2 && p.id !== "lia") ultimaPalabra = "Últimos";   // el Lia dice "Último" a pedido
+        if(STOCK[p.id][quedan[0]] === 2 ) ultimaPalabra = "Últimos";
       }
     }
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
@@ -2341,9 +2327,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["ines","may","joaquina","eloise","lia","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["ines","may","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["ines","may","lia","inna","joaquina","eloise","erika","aisha"];
+  var XMAS_NEW = ["ines","may","inna","joaquina","eloise","erika","aisha"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
@@ -2381,8 +2367,8 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
-  // Vestidos Lupe, Victoria y Luciana van justo después del Lia.
-  var ref = document.getElementById("p-lia");
+  // Vestidos Lupe, Victoria y Luciana van justo después del May.
+  var ref = document.getElementById("p-may");
   ["lupe","victoria","luciana"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
