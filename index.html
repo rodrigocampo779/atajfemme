@@ -1756,9 +1756,9 @@
   /* ---------- flash sale: se activa y se apaga sola ----------
      Hora de Argentina = UTC-3. Para otra flash, cambiar fechas y precios. */
   var FLASH = {
-    start: Date.UTC(2026,11,20,15,0,0),   // domingo 20/12 a las 12:00
-    end:   Date.UTC(2026,11,21,15,0,0),   // extendida: lunes 21/12 a las 12:00
-    prices: { "top-vintage":11500, "alma":8000, "ambar":10500, "amelie":11000, "ibiza":12000, "pleasure":12000, "beta":12000, "bianca":13500, "marcia":9000 }
+    start: Date.UTC(2026,11,22,19,0,0),   // martes 22/12 a las 16:00
+    end:   Date.UTC(2026,11,23,3,0,0),    // martes 22/12 a las 24:00
+    prices: { "emma":25000 }
   };
   // Combos (22/12): solo queda la Promo Vintage (Remera, Top y Musculosa Vintage). Los demás combos están sacados a pedido.
   PRODUCTS.forEach(function(p){ if(p.promo !== "vintage") delete p.promo; });
