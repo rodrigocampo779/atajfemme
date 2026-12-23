@@ -2099,12 +2099,6 @@
         if(STOCK[p.id][quedan[0]] === 2 ) ultimaPalabra = "Últimos";
       }
     }
-    // Vestido Victoria: "Último en S" mientras quede una sola unidad en chocolate (se apaga solo al agotarse).
-    if(p.id === "victoria" && STOCK.victoria){
-      var chocoQuedan = 0, chocoTalle = "";
-      Object.keys(STOCK.victoria).forEach(function(k){ if(k.indexOf("Chocolate|") === 0 && STOCK.victoria[k] > 0){ chocoQuedan += STOCK.victoria[k]; chocoTalle = k.split("|")[1]; } });
-      if(chocoQuedan === 1){ ultimaTalle = chocoTalle; ultimaPalabra = "Último"; }
-    }
     var promoCard = p.promo ? PROMOS[p.promo].card : "";
     if(p.flash) promoCard = p.promo === "vintage"
       ? '<strong>Promo Vintage</strong>3 x $33.000<small class="has-short"><span class="promo-long">Combinás Musculosa, Top y Remera Vintage. Se aplica sola en el carrito.</span><span class="promo-short">Combinables entre sí</span></small>'
