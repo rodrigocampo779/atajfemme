@@ -1676,14 +1676,6 @@
       ]
     },
     {
-      id:"ines", name:"Vestido Inés", tag:"New in", cat:"vestidos", xmasNew:true,
-      desc:"Vestido de mesh elastizado con doble tela, bordado, cuello para atar y terminación con volados.",
-      price:31000, img:"img/p/ines-65e87a11.jpg",
-      alt:"Modelo con Vestido Inés negro de mesh bordado con volados",
-      gallery:[ { img:"img/p/ines_piso-ab948fd6.jpg", alt:"Vestido Inés negro de mesh bordado, sobre el piso" } ],
-      sizes:["S","M"], colors:null, size:"tall"
-    },
-    {
       id:"may", name:"Vestido May", tag:"New in", cat:"vestidos", xmasNew:true,
       desc:"Vestido lencero de satén, de corte recto, con encaje y abertura lateral. Elegí primero el color.",
       price:26000, img:"img/p/may_modelo-7ba88ea3.jpg",
@@ -1800,8 +1792,7 @@
      Una prenda que figura acá vende solo lo que dice: el carrito no deja pasar de ese número y los
      talles con 0 (o sin cargar) se ven tachados. Las prendas que no figuran siguen como antes. */
   var STOCK = {
-    "ines": { "|S":1 },
-    "may": { "Negro|M":1, "Negro|L":1, "Blanco|S":1, "Blanco|M":1, "Blanco|L":1 },
+    "may": { "Negro|L":1, "Blanco|S":1, "Blanco|M":1, "Blanco|L":1 },
     "remera-vintage": {
       "Azul y rojo|S":1, "Azul y rojo|M":1, "Azul y rojo|L":2,
       "Celeste|S":1, "Celeste|M":4,
@@ -2088,7 +2079,7 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
-    if(["ines","inna","lupe","charlotte","rihanna"].indexOf(p.id) !== -1 && STOCK[p.id]){
+    if(["lupe","charlotte","rihanna"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
@@ -2346,9 +2337,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["ines","may","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["may","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["ines","may","inna","joaquina","eloise","erika","aisha"];
+  var XMAS_NEW = ["may","inna","joaquina","eloise","erika","aisha"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
