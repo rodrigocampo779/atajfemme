@@ -779,6 +779,14 @@
   .totals span:first-child{ font-size:.85rem; color:var(--bone-dim); text-transform:uppercase; letter-spacing:.06em; }
   .totals span:last-child{ font-family:var(--font-display); font-size:1.3rem; color:var(--rose); font-variant-numeric:tabular-nums; }
   .totals--sub{ margin-bottom:.5rem; }
+  .sena{ margin:0 0 .8rem; padding:.55rem .75rem; border:1px dashed var(--rose); border-radius:12px; background:rgba(255,141,161,.07); }
+  .sena__title{ margin:0 0 .35rem; font-size:.8rem; color:var(--bone); line-height:1.35; }
+  .sena__title strong{ color:var(--rose); font-size:1rem; }
+  .sena__row{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.3rem; font-size:.78rem; color:var(--bone); }
+  .sena__row span strong{ color:var(--bone); letter-spacing:.02em; }
+  .sena__copy{ flex:none; cursor:pointer; border:1px solid var(--rose); background:transparent; color:var(--rose); border-radius:999px; padding:.3rem .75rem; font-size:.75rem; font-weight:700; font-family:inherit; }
+  .sena__copy:hover{ background:var(--rose); color:#1a0510; }
+  .sena__small{ margin:.2rem 0 0; font-size:.72rem; color:var(--bone-dim); line-height:1.35; }
   .totals--sub span:last-child{ font-family:inherit; font-size:.85rem; color:var(--bone); font-weight:700; }
 
   /* ---------- toast ---------- */
@@ -1139,6 +1147,12 @@
     <div class="totals totals--sub" id="cartPromoRow" hidden><span id="cartPromoLabel">Promo</span><span id="cartPromo"></span></div>
     <div class="totals totals--sub"><span>Envío</span><span id="cartShipping">Elegí cómo recibís tu pedido</span></div>
     <div class="totals"><span>Total</span><span id="cartTotal">$0</span></div>
+    <div class="sena" id="cartSena" hidden>
+      <p class="sena__title">Para confirmar tu pedido: seña del 50% = <strong id="cartSenaAmount">$0</strong></p>
+      <div class="sena__row"><span>Alias: <strong>atajfemme</strong></span><button type="button" class="sena__copy" data-copy="atajfemme" data-msg="Alias copiado 🖤">Copiar alias</button></div>
+      <div class="sena__row"><span>CVU: <strong style="font-size:.72rem">0000003100052548198077</strong></span><button type="button" class="sena__copy" data-copy="0000003100052548198077" data-msg="CVU copiado 🖤">Copiar CVU</button></div>
+      <p class="sena__small">Titular: Aylen Andrea Molina. Después de transferir, mandanos el comprobante por WhatsApp.</p>
+    </div>
     <p class="drawer__error" id="checkoutError" role="alert" hidden></p>
     <button class="btn btn--primary btn--block" id="checkoutBtn" disabled>
       <svg class="hw"><use href="#heart-wire"/></svg>
@@ -2738,6 +2752,8 @@
     }
     var total = subtotal - discount + (shipping && shipping.price ? shipping.price : 0);
     cartTotalEl.textContent = fmt(total);
+    var senaBox = document.getElementById("cartSena");
+    if(senaBox){ senaBox.hidden = !(total > 0); document.getElementById("cartSenaAmount").textContent = fmt(Math.round(total / 2)); }
     return { subtotal:subtotal, promos:promos, shipping:shipping, total:total };
   }
 
@@ -2755,6 +2771,7 @@
       cartShipProgress.hidden = true;
       cartShippingEl.textContent = "Elegí cómo recibís tu pedido";
       cartTotalEl.textContent = fmt(0);
+      var senaVacio = document.getElementById("cartSena"); if(senaVacio) senaVacio.hidden = true;
       return;
     }
 
@@ -2876,6 +2893,21 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("is-visible"); }, 2400);
   }
+
+  /* ---------- copiar alias / CVU de la seña ---------- */
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if(!btn) return;
+    var text = btn.getAttribute("data-copy"), msg = btn.getAttribute("data-msg") || "Copiado";
+    function listo(){ showToast(msg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(listo, function(){ fallback(); }); } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); listo(); } catch(err){ showToast("Copialo a mano: " + text); }
+      document.body.removeChild(ta);
+    }
+  });
 
   /* ---------- scroll reveal ---------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
