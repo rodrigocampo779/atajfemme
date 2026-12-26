@@ -1468,16 +1468,23 @@
     {
       id:"ambar", name:"Top Ámbar", tag:null, cat:"tops",
       desc:"Halter cuello alto con espalda abierta, en canalé. Cada color tiene talles limitados — elegí primero el color.",
-      price:13500, img:"img/p/ambar_modelo-11f31193.jpg",
-      alt:"Modelo con Top Ámbar azul marino, halter cuello alto", size:"tall",
+      price:13500, img:"img/p/ambar_blanco-b710a827.jpg",
+      alt:"Top Ámbar blanco, halter cuello alto, en maniquí", size:"tall",
+      photoByColor:true,
+      gallery:[
+        { img:"img/p/ambar_modelo-11f31193.jpg", alt:"Modelo con Top Ámbar azul marino, halter cuello alto" },
+        { img:"img/p/ambar_negro-f744b8b5.jpg", alt:"Top Ámbar negro, halter cuello alto, en maniquí" },
+        { img:"img/p/ambar_bordo-5cc2a4b5.jpg", alt:"Top Ámbar chocolate, halter cuello alto, en maniquí" },
+        { img:"img/p/ambar_azul-fc800fee.jpg", alt:"Top Ámbar azul marino, halter cuello alto, en maniquí" }
+      ],
       measures:{
         S:{ "Contorno de pecho":"64cm (se estira hasta 88cm)", "Largo":"58cm" },
         M:{ "Contorno de pecho":"66cm (se estira hasta 90cm)", "Largo":"59cm" },
         L:{ "Contorno de pecho":"68cm (se estira hasta 92cm)", "Largo":"60cm" }
       },
       variants:[
-        { color:"Negro",       sizes:["M"], img:"img/p/ambar_negro-f744b8b5.jpg",  alt:"Top Ámbar negro, halter cuello alto, en maniquí" },
         { color:"Blanco",      sizes:["S","M","L"], img:"img/p/ambar_blanco-b710a827.jpg", alt:"Top Ámbar blanco, halter cuello alto, en maniquí" },
+        { color:"Negro",       sizes:["M"], img:"img/p/ambar_negro-f744b8b5.jpg",  alt:"Top Ámbar negro, halter cuello alto, en maniquí" },
         { color:"Chocolate",   sizes:["S","L"], img:"img/p/ambar_bordo-5cc2a4b5.jpg",  alt:"Top Ámbar chocolate, halter cuello alto, en maniquí" },
         { color:"Azul marino", sizes:["M"],         img:"img/p/ambar_azul-fc800fee.jpg",   alt:"Top Ámbar azul marino, halter cuello alto, en maniquí" }
       ]
@@ -2423,9 +2430,9 @@
     var c = document.getElementById("p-" + id);
     if(c && trasJoaquina){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasJoaquina.nextSibling); trasJoaquina = c; }
   });
-  // Al lado del Eloise: Musculosa Rosario, Top Amelie, Top Rihanna, Top Ámbar, Top Luna y después los bodies.
+  // Al lado del Eloise: Top Ámbar, Musculosa Rosario, Top Amelie, Top Rihanna, Top Luna y después los bodies.
   var trasEloise = document.getElementById("p-eloise");
-  ["rosario","amelie","rihanna","ambar","luna","aurora","anya","emilia"].forEach(function(id){
+  ["ambar","rosario","amelie","rihanna","luna","aurora","anya","emilia"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasEloise){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasEloise.nextSibling); trasEloise = c; }
   });
