@@ -2428,18 +2428,21 @@
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
   });
-  // Qipao Jade va justo después del Vestido Luciana.
-  var lucQ = document.getElementById("p-luciana"), qipQ = document.getElementById("p-qipao");
-  if(lucQ && qipQ){ qipQ.classList.remove("piece--row-start"); grid.insertBefore(qipQ, lucQ.nextSibling); }
+  // Después del Vestido Luciana: Qipao Jade, Top Kind y Top Nuria.
+  var trasLuciana = document.getElementById("p-luciana");
+  ["qipao","kind","nuria"].forEach(function(id){
+    var c = document.getElementById("p-" + id);
+    if(c && trasLuciana){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasLuciana.nextSibling); trasLuciana = c; }
+  });
   // Después del Short Joaquina: Short Bianca, Falda Erika y Minifalda Aisha.
   var trasJoaquina = document.getElementById("p-joaquina");
   ["bianca","erika","aisha"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasJoaquina){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasJoaquina.nextSibling); trasJoaquina = c; }
   });
-  // Al lado del Eloise: Top Nuria, Musculosa Rosario, Top Amelie, Top Rihanna, Top Ámbar, Top Luna y después los bodies.
+  // Al lado del Eloise: Musculosa Rosario, Top Amelie, Top Rihanna, Top Ámbar, Top Luna y después los bodies.
   var trasEloise = document.getElementById("p-eloise");
-  ["nuria","rosario","amelie","rihanna","ambar","luna","aurora","anya","emilia"].forEach(function(id){
+  ["rosario","amelie","rihanna","ambar","luna","aurora","anya","emilia"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasEloise){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasEloise.nextSibling); trasEloise = c; }
   });
