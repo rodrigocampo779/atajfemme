@@ -2413,6 +2413,9 @@
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
   });
+  // Qipao Jade va justo después del Vestido Luciana.
+  var lucQ = document.getElementById("p-luciana"), qipQ = document.getElementById("p-qipao");
+  if(lucQ && qipQ){ qipQ.classList.remove("piece--row-start"); grid.insertBefore(qipQ, lucQ.nextSibling); }
   // Después del Short Joaquina: Short Bianca, Falda Erika y Minifalda Aisha.
   var trasJoaquina = document.getElementById("p-joaquina");
   ["bianca","erika","aisha"].forEach(function(id){
