@@ -1715,22 +1715,6 @@
     },
 
     {
-      id:"may", name:"Vestido May", tag:"New in", cat:"vestidos", xmasNew:true,
-      desc:"Vestido lencero de satén, de corte recto, con encaje y abertura lateral. Elegí primero el color.",
-      price:26000, img:"img/p/may_modelo-7ba88ea3.jpg",
-      alt:"Modelo con Vestido May crema lencero de satén con encaje",
-      gallery:[ { img:"img/p/may_piso-dcc43e21.jpg", alt:"Vestido May en crema y negro, sobre el piso" }, { img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y crema, en percha" } ],
-      measures:{
-        S:{ "Contorno (corte recto)":"92cm", "Largo":"83cm" },
-        M:{ "Contorno (corte recto)":"96cm", "Largo":"85cm" },
-        L:{ "Contorno (corte recto)":"100cm", "Largo":"87cm" }
-      },
-      variants:[
-        { color:"Crema",  sizes:["S","M","L"], img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y crema, en percha" }
-      ],
-      size:"tall"
-    },
-    {
       id:"mila", name:"Vestido Mila", tag:"New in", cat:"vestidos", xmasNew:true,
       desc:"Vestido mini de encaje negro con breteles finos y bajo asimétrico.",
       price:25000, img:"img/p/mila-6e08607d.jpg",
@@ -1843,7 +1827,6 @@
   var STOCK = {
     "qipao": { "|Único":2 },
     "mila": { "|S":2, "|M":2, "|L":2 },
-    "may": { "Crema|S":1, "Crema|M":1, "Crema|L":1 },
     "remera-vintage": {
       "Azul y rojo|S":1, "Azul y rojo|M":1, "Azul y rojo|L":2,
       "Celeste|S":1, "Celeste|M":4,
@@ -2382,9 +2365,9 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["may","mila","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["mila","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
-  var XMAS_NEW = ["mila","may","inna","joaquina","eloise","erika","aisha"];
+  var XMAS_NEW = ["mila","inna","joaquina","eloise","erika","aisha"];
   var xmasOpen = false;
   function isXmas(entry){ return XMAS_IDS.indexOf(entry.card.id.slice(2)) !== -1; }
   function openXmas(){
@@ -2422,8 +2405,8 @@
     var c = document.getElementById("p-" + id);
     if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
   });
-  // Vestidos Lupe, Victoria y Luciana van justo después del May (que va después del Mila).
-  var ref = document.getElementById("p-may");
+  // Vestidos Lupe, Victoria y Luciana van justo después del Mila.
+  var ref = document.getElementById("p-mila");
   ["lupe","victoria","luciana"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && ref){ c.classList.remove("piece--row-start"); grid.insertBefore(c, ref.nextSibling); ref = c; }
