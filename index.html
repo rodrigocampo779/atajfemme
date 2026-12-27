@@ -960,7 +960,7 @@
       <li class="howto-step">
         <span class="howto-step__num">2</span>
         <h3>Agregala al carrito</h3>
-        <p>Sumá todas las que quieras. Las promos, como la Promo Vintage, se aplican solas.</p>
+        <p>Sumá todas las que quieras. <span id="promoHowto">Las promos, como la Promo Vintage, se aplican solas.</span></p>
       </li>
       <li class="howto-step">
         <span class="howto-step__num">3</span>
@@ -1803,9 +1803,9 @@
   /* ---------- flash sale: se activa y se apaga sola ----------
      Hora de Argentina = UTC-3. Para otra flash, cambiar fechas y precios. */
   var FLASH = {
-    start: Date.UTC(2026,11,22,19,0,0),   // martes 22/12 a las 16:00
-    end:   Date.UTC(2026,11,23,3,0,0),    // martes 22/12 a las 24:00
-    prices: { "emma":25000 }
+    start: Date.UTC(2026,11,28,15,0,0),   // lunes 28/12 a las 12:00
+    end:   Date.UTC(2026,11,29,3,0,0),    // lunes 28/12 a las 24:00
+    prices: { "remera-vintage":11000, "rihanna":11900, "anya":10400, "musculosa-vintage":12600, "luna":11900, "rosario":11900 }
   };
   // Combos (22/12): solo queda la Promo Vintage (Remera, Top y Musculosa Vintage). Los demás combos están sacados a pedido.
   PRODUCTS.forEach(function(p){ if(p.promo !== "vintage") delete p.promo; });
@@ -1813,7 +1813,10 @@
   var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
     (location.hostname === "localhost" && /[?&]flash=1/.test(location.search));
   if(flashOn){
+    var howto = document.getElementById("promoHowto");
+    if(howto) howto.hidden = true;
     PRODUCTS.forEach(function(p){
+      delete p.promo;   // durante el flash no corre ninguna promo (vuelven solas al terminar)
       if(!FLASH.prices[p.id]) return;
       p.oldPrice = p.price; p.price = FLASH.prices[p.id]; p.tag = "⚡ Flash Sale"; p.flash = true;
     });
@@ -2135,7 +2138,7 @@
     card.innerHTML =
       '<div class="piece__frame">'+
         '<img class="piece__photo" src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
-        (ultimaTalle ? '<span class="piece__tag piece__tag--limited">'+ultimaPalabra+' en '+ultimaTalle+'<span class="piece__tag-heart" aria-hidden="true">\u2665\uFE0E</span></span>' : (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : ''))+
+        (ultimaTalle && !p.flash ? '<span class="piece__tag piece__tag--limited">'+ultimaPalabra+' en '+ultimaTalle+'<span class="piece__tag-heart" aria-hidden="true">\u2665\uFE0E</span></span>' : (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : ''))+
         '<button type="button" class="piece__share" aria-label="Copiar enlace del producto"><svg class="hw"><use href="#icon-link"/></svg></button>'+
         '<span class="piece__zoom" aria-hidden="true"><svg class="hw"><use href="#icon-expand"/></svg></span>'+
       '</div>'+
