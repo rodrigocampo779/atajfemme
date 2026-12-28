@@ -1820,18 +1820,24 @@
     }
   ];
 
-  /* ---------- flash sale: se activa y se apaga sola ----------
-     Hora de Argentina = UTC-3. Para otra flash, cambiar fechas y precios. */
-  var FLASH = {
-    start: Date.UTC(2026,11,28,15,0,0),   // lunes 28/12 a las 12:00
-    end:   Date.UTC(2026,11,29,3,0,0),    // lunes 28/12 a las 24:00
-    prices: { "remera-vintage":10500, "rihanna":11900, "joaquina":14500, "musculosa-vintage":11500, "luna":11900, "charlotte":11900, "erika":13500, "aurora":11500, "mia":10000 }
-  };
+  /* ---------- flash sales programadas: se activan y se apagan solas ----------
+     Hora de Argentina = UTC-3. Para sumar otra fecha, agregar un objeto más a FLASHES
+     (con sus prendas/precios cargados antes de que arranque). */
+  var FLASHES = [
+    { start: Date.UTC(2026,11,28,15,0,0), end: Date.UTC(2026,11,29,3,0,0),   // lunes 28/12, de 12 a 24h
+      prices: { "remera-vintage":10500, "rihanna":11900, "joaquina":14500, "musculosa-vintage":11500, "luna":11900, "charlotte":11900, "erika":13500, "aurora":11500, "mia":10000 } },
+    { start: Date.UTC(2027,0,16,15,0,0), end: Date.UTC(2027,0,17,3,0,0),     // sábado 16/1, de 12 a 24h
+      prices: {} }, // TODO: cargar prendas y precios antes del 16/1
+    { start: Date.UTC(2027,0,30,15,0,0), end: Date.UTC(2027,0,31,3,0,0),     // sábado 30/1, de 12 a 24h
+      prices: {} }  // TODO: cargar prendas y precios antes del 30/1
+  ];
   // Combos (22/12): solo queda la Promo Vintage (Remera, Top y Musculosa Vintage). Los demás combos están sacados a pedido.
   PRODUCTS.forEach(function(p){ if(p.promo !== "vintage") delete p.promo; });
+  // la flash en curso ahora, o si no hay ninguna activa, la próxima por venir (para poder previsualizarla)
+  var FLASH = FLASHES.filter(function(f){ return Date.now() < f.end; })[0];
   // en la copia local se puede previsualizar con ?flash=1
-  var flashOn = (Date.now() >= FLASH.start && Date.now() < FLASH.end) ||
-    (location.hostname === "localhost" && /[?&]flash=1/.test(location.search));
+  var previewFlash = FLASH && location.hostname === "localhost" && /[?&]flash=1/.test(location.search);
+  var flashOn = (FLASH && Date.now() >= FLASH.start && Date.now() < FLASH.end) || previewFlash;
   if(flashOn){
     var howto = document.getElementById("promoHowto");
     if(howto) howto.hidden = true;
@@ -1841,13 +1847,15 @@
       p.oldPrice = p.price; p.price = FLASH.prices[p.id]; p.tag = "⚡ Flash Sale"; p.flash = true;
     });
   }
-  // si la página quedó abierta, se actualiza sola al empezar y al terminar (salvo con el carrito abierto)
-  [FLASH.start, FLASH.end].forEach(function(t){
-    var ms = t - Date.now();
-    if(ms > 0 && ms < 2147483647) setTimeout(function(){
-      var d = document.getElementById("cartDrawer");
-      if(!d || !d.classList.contains("is-open")) location.reload();
-    }, ms);
+  // si la página quedó abierta, se actualiza sola al empezar y al terminar cada flash (salvo con el carrito abierto)
+  FLASHES.forEach(function(f){
+    [f.start, f.end].forEach(function(t){
+      var ms = t - Date.now();
+      if(ms > 0 && ms < 2147483647) setTimeout(function(){
+        var d = document.getElementById("cartDrawer");
+        if(!d || !d.classList.contains("is-open")) location.reload();
+      }, ms);
+    });
   });
 
   /* ---------- stock real (se carga a mano) ----------
