@@ -1373,7 +1373,7 @@
       },
       variants:[
         { color:"Negro",  sizes:["S","M","L"], img:"img/p/rosario_negro-492f6d87.jpg",  alt:"Musculosa Rosario negra, espalda de encaje, en maniquí" },
-        { color:"Blanco", sizes:["S","M","L"], img:"img/p/rosario_blanco-d62ba457.jpg", alt:"Musculosa Rosario blanca, espalda de encaje, en maniquí" }
+        { color:"Blanco", sizes:["M","L"], img:"img/p/rosario_blanco-d62ba457.jpg", alt:"Musculosa Rosario blanca, espalda de encaje, en maniquí" }
       ]
     },
     {
@@ -1409,15 +1409,14 @@
     {
       id:"marcia", name:"Musculosa Marcia", tag:null, cat:"musculosas",
       desc:"Musculosa canalé (ribb) cuello alto, calce ajustado. Cada color tiene talles limitados — elegí primero el color.",
-      price:11000, img:"img/p/marcia_modelo-ab8c05cd.jpg",
-      alt:"Modelo con Musculosa Marcia celeste", size:"tall",
+      price:11000, img:"img/p/marcia_azulmarino-90d8a2e4.jpg",
+      alt:"Musculosa Marcia azul marino", size:"tall",
       measures:{
         S:{ "Contorno de pecho":"80cm", "Largo":"49cm" },
         M:{ "Contorno de pecho":"82cm", "Largo":"50cm" },
         L:{ "Contorno de pecho":"84cm", "Largo":"51cm" }
       },
       variants:[
-        { color:"Celeste", oneOnly:true,     sizes:["M"],     img:"img/p/marcia_celeste-366426e9.jpg",    alt:"Musculosa Marcia celeste" },
         { color:"Azul marino", sizes:["S","L"], img:"img/p/marcia_azulmarino-90d8a2e4.jpg", alt:"Musculosa Marcia azul marino" }
       ]
     },
@@ -1457,7 +1456,7 @@
         S:{ "Contorno de pecho":"60cm (se estira hasta 86cm)", "Largo":"48cm" },
         M:{ "Contorno de pecho":"62cm (se estira hasta 88cm)", "Largo":"49cm" }
       },
-      sizes:["S","M"], colors:null, size:"tall"
+      sizes:["M"], colors:null, size:"tall"
     },
     {
       id:"ambar", name:"Top Ámbar", tag:null, cat:"tops",
@@ -1540,8 +1539,7 @@
         L:{ "Contorno de pecho":"64cm (se estira hasta 88cm)", "Largo":"38cm" }
       },
       variants:[
-        { color:"Negro",     sizes:["S"], img:"img/p/luna_modelo-6340698e.jpg", alt:"Modelo con Top Luna" },
-        { color:"Chocolate", sizes:["S","M"], img:"img/p/luna_modelo-6340698e.jpg", alt:"Modelo con Top Luna" }
+        { color:"Negro",     sizes:["S"], img:"img/p/luna_modelo-6340698e.jpg", alt:"Modelo con Top Luna" }
       ]
     },
     {
@@ -1816,7 +1814,7 @@
   var FLASH = {
     start: Date.UTC(2026,11,28,15,0,0),   // lunes 28/12 a las 12:00
     end:   Date.UTC(2026,11,29,3,0,0),    // lunes 28/12 a las 24:00
-    prices: { "remera-vintage":10500, "rihanna":11900, "joaquina":14500, "musculosa-vintage":11500, "luna":11900, "julia":12000, "charlotte":11900, "erika":13500, "aurora":11500, "mia":10000 }
+    prices: { "remera-vintage":10500, "rihanna":11900, "joaquina":14500, "musculosa-vintage":11500, "luna":11900, "charlotte":11900, "erika":13500, "aurora":11500, "mia":10000 }
   };
   // Combos (22/12): solo queda la Promo Vintage (Remera, Top y Musculosa Vintage). Los demás combos están sacados a pedido.
   PRODUCTS.forEach(function(p){ if(p.promo !== "vintage") delete p.promo; });
@@ -1889,7 +1887,6 @@
     "short-luna": { "|34":1, "|36":1 },
     "luciana": { "|S":2 },
     "luna": {
-      "Chocolate|S":1, "Chocolate|M":1,
       "Negro|S":1
     },
     "mia": { "Negro|S":3, "Crema|L":1 },
@@ -1915,15 +1912,15 @@
     },
     "nuria": { "|S/M":3 },
     "joaquina": { "|S/M":2 },
-    "kind": { "Negro|Único":2, "Crema|Único":2 },
+    "kind": { "Negro|Único":2, "Crema|Único":1 },
     "aisha": { "Blanco|M":1, "Chocolate|L":1 },
     "erika": { "|S":1, "|M":2 },
     "eloise": { "Blanco|S":1, "Blanco|M":1, "Negro|S":2, "Negro|M":2, "Negro|L":2 },
     "rosario": {
       "Negro|M":1, "Negro|L":1,
-      "Blanco|S":1, "Blanco|M":1, "Blanco|L":1
+      "Blanco|M":1, "Blanco|L":1
     },
-    "julia": { "|S":1, "|M":2 },
+    "julia": { "|M":1 },
     "ibiza": { "|S":1, "|M":1, "|L":1 },
     "scott": { "|S":1 },
     "tania": { "|S":1 },
@@ -1937,7 +1934,6 @@
       "Rosa chicle|S":1
     },
     "marcia": {
-      "Celeste|M":1,
       "Azul marino|S":2, "Azul marino|L":1
     }
   };
