@@ -2436,11 +2436,6 @@
   }
   window.openXmas = openXmas;
   if((window.XMAS_LAUNCH && Date.now() >= window.XMAS_LAUNCH) || /[?&]xmas=1/.test(location.search)) openXmas();
-  // Las Vintage van primeras en la tienda (remera, top, musculosa), antes que lo nuevo.
-  ["musculosa-vintage","top-vintage","remera-vintage"].forEach(function(id){
-    var c = document.getElementById("p-" + id);
-    if(c){ c.classList.remove("piece--row-start"); grid.insertBefore(c, grid.firstChild); }
-  });
   // Vestidos Lupe, Victoria y Luciana van justo después del May (que va después del Mila).
   var ref = document.getElementById("p-may");
   ["lupe","victoria","luciana"].forEach(function(id){
@@ -2468,10 +2463,6 @@
   // Top Charlotte va justo antes del Eloise.
   var charl = document.getElementById("p-charlotte"), elo = document.getElementById("p-eloise");
   if(charl && elo){ charl.classList.remove("piece--row-start"); grid.insertBefore(charl, elo); }
-  // Las Vintage quedan solas arriba: lo que sigue arranca en una fila nueva.
-  var ultimaVintage = document.getElementById("p-musculosa-vintage");
-  if(ultimaVintage && ultimaVintage.nextElementSibling) ultimaVintage.nextElementSibling.classList.add("piece--row-start");
-
   // En el celu la descripción se corta en 2 líneas: al tocarla se abre.
   grid.addEventListener("click", function(e){
     if(e.target.classList && e.target.classList.contains("piece__desc")) e.target.classList.toggle("is-open");
