@@ -1736,7 +1736,7 @@
         L:{ "Contorno (corte recto)":"100cm", "Largo":"87cm" }
       },
       variants:[
-        { color:"Crema",  sizes:["S","M","L"], img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y crema, en percha" }
+        { color:"Crema",  sizes:["S","L"], img:"img/p/may-14cee11c.jpg", alt:"Vestido May lencero de satén con encaje, en negro y crema, en percha" }
       ],
       size:"tall"
     },
@@ -1862,7 +1862,7 @@
      talles con 0 (o sin cargar) se ven tachados. Las prendas que no figuran siguen como antes. */
   var STOCK = {
     "qipao": { "|Único":2 },
-    "may": { "Crema|M":1, "Crema|L":1 },
+    "may": { "Crema|L":1 },
     "mila": { "|S":2, "|M":2, "|L":2 },
     "remera-vintage": {
       "Azul y rojo|S":1, "Azul y rojo|M":1, "Azul y rojo|L":2,
@@ -2149,7 +2149,7 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
-    if(["lupe","charlotte","rihanna"].indexOf(p.id) !== -1 && STOCK[p.id]){
+    if(["lupe","charlotte","rihanna","may"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
