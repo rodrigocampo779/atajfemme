@@ -1549,20 +1549,6 @@
       ]
     },
     {
-      id:"luna", name:"Top Luna", tag:null, cat:"tops",
-      desc:"Musculosa en tela Ribb con puntilla en el escote.",
-      price:14000, img:"img/p/luna_g_negro-bb91fd4a.jpg",
-      alt:"Top Luna negro con puntilla en el escote, en maniquí", size:"tall",
-      measures:{
-        S:{ "Contorno de pecho":"60cm (se estira hasta 84cm)", "Largo":"36cm" },
-        M:{ "Contorno de pecho":"62cm (se estira hasta 86cm)", "Largo":"37cm" },
-        L:{ "Contorno de pecho":"64cm (se estira hasta 88cm)", "Largo":"38cm" }
-      },
-      variants:[
-        { color:"Negro",     sizes:["S"], img:"img/p/luna_g_negro-bb91fd4a.jpg", alt:"Top Luna negro con puntilla en el escote, en maniquí" }
-      ]
-    },
-    {
       id:"aurora", name:"Body Aurora", tag:null, oneOnly:true, cat:"bodies",
       desc:"Body escote redondo, espalda nadadora, calce ajustado y 2 botones para abrochar abajo. Cada color tiene talles limitados — elegí primero el color.",
       price:14000, img:"img/p/aurora_negro-18f5b3df.jpg",
@@ -1896,7 +1882,6 @@
     },
     "short-luna": { "|34":1, "|36":1 },
     "luciana": { "|S":2 },
-    "luna": {},
     "mia": { "Negro|S":2, "Crema|L":1 },
     "pleasure": {
       "Crema|S":1, "Crema|M":1,
@@ -2140,7 +2125,7 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
-    if(["lupe","charlotte","rihanna","luna","aisha","tania"].indexOf(p.id) !== -1 && STOCK[p.id]){
+    if(["lupe","charlotte","rihanna","aisha","tania"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
@@ -2393,7 +2378,7 @@
 
   /* ---------- Colección Navidad: pestaña "Navidad" que aparece sola al lanzarse ---------- */
   // Prendas de la colección (para sumar una nueva, agregar su id acá; si es nueva, también en XMAS_NEW).
-  var XMAS_IDS = ["mila","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria","luna"];
+  var XMAS_IDS = ["mila","joaquina","eloise","erika","aisha","inna","lupe","victoria","luciana","charlotte","rihanna","ambar","amelie","aurora","emilia","anya","tania","bianca","emma","rosario","nuria"];
   // Prendas nuevas: están ocultas hasta el lanzamiento y pasan a ser las primeras de la tienda.
   var XMAS_NEW = ["mila","inna","joaquina","eloise","erika","aisha"];
   var xmasOpen = false;
@@ -2451,9 +2436,9 @@
     var c = document.getElementById("p-" + id);
     if(c && trasJoaquina){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasJoaquina.nextSibling); trasJoaquina = c; }
   });
-  // Al lado del Eloise: Top Ámbar, Musculosa Rosario, Top Amelie, Top Rihanna, Top Luna y después los bodies.
+  // Al lado del Eloise: Top Ámbar, Musculosa Rosario, Top Amelie, Top Rihanna y después los bodies.
   var trasEloise = document.getElementById("p-eloise");
-  ["ambar","rosario","amelie","rihanna","luna","aurora","anya","emilia"].forEach(function(id){
+  ["ambar","rosario","amelie","rihanna","aurora","anya","emilia"].forEach(function(id){
     var c = document.getElementById("p-" + id);
     if(c && trasEloise){ c.classList.remove("piece--row-start"); grid.insertBefore(c, trasEloise.nextSibling); trasEloise = c; }
   });
