@@ -1795,12 +1795,10 @@
     {
       id:"aisha", name:"Minifalda Aisha", tag:"New in", cat:"faldas", xmasNew:true,
       desc:"Mini falda short de microfibra al vuelo, con corte. Cada color tiene talles limitados — elegí primero el color.",
-      price:14000, img:"img/p/aisha-8a33d013.jpg",
-      alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha",
+      price:14000, img:"img/p/aisha_chocolate-f97a0056.jpg",
+      alt:"Minifalda Aisha chocolate de microfibra, en maniquí",
       gallery:[
-        { img:"img/p/aisha_negro-46ac8dc7.jpg", alt:"Minifalda Aisha negra de microfibra, en maniquí" },
-        { img:"img/p/aisha_blanco-1f235595.jpg", alt:"Minifalda Aisha blanca de microfibra, en maniquí" },
-        { img:"img/p/aisha_chocolate-f97a0056.jpg", alt:"Minifalda Aisha chocolate de microfibra, en maniquí" }
+        { img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" }
       ],
       measures:{
         S:{ "Contorno de cintura":"68cm (se estira hasta 90cm)", "Largo":"30cm" },
@@ -1808,7 +1806,7 @@
         L:{ "Contorno de cintura":"72cm (se estira hasta 94cm)", "Largo":"30cm" }
       },
       variants:[
-        { color:"Chocolate", sizes:["S","M","L"], img:"img/p/aisha-8a33d013.jpg", alt:"Minifalda Aisha de microfibra al vuelo en negro, blanco y chocolate, en percha" }
+        { color:"Chocolate", sizes:["S","M","L"], img:"img/p/aisha_chocolate-f97a0056.jpg", alt:"Minifalda Aisha chocolate de microfibra, en maniquí" }
       ],
       size:"tall"
     }
@@ -2142,7 +2140,7 @@
     var tagClass = "piece__tag" + (TAG_STYLES[p.tag] ? " " + TAG_STYLES[p.tag] : "");
     // Cartel "Último en S" / "Últimos en M": solo en las prendas marcadas acá, con un único talle y 1 o 2 unidades.
     var ultimaTalle = "", ultimaPalabra = "Último";
-    if(["lupe","charlotte","rihanna","luna"].indexOf(p.id) !== -1 && STOCK[p.id]){
+    if(["lupe","charlotte","rihanna","luna","aisha"].indexOf(p.id) !== -1 && STOCK[p.id]){
       var quedan = Object.keys(STOCK[p.id]).filter(function(k){ return STOCK[p.id][k] > 0; });
       if(quedan.length === 1 && STOCK[p.id][quedan[0]] <= 2){
         ultimaTalle = quedan[0].split("|")[1];
