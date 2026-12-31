@@ -2445,6 +2445,11 @@
   // Top Charlotte va justo antes del Eloise.
   var charl = document.getElementById("p-charlotte"), elo = document.getElementById("p-eloise");
   if(charl && elo){ charl.classList.remove("piece--row-start"); grid.insertBefore(charl, elo); }
+  // Todo lo que está en Ganga va al final de la grilla, en "Todos".
+  PRODUCTS.filter(function(p){ return p.tag === "Ganga"; }).forEach(function(p){
+    var c = document.getElementById("p-" + p.id);
+    if(c){ c.classList.remove("piece--row-start"); grid.appendChild(c); }
+  });
   // En el celu la descripción se corta en 2 líneas: al tocarla se abre.
   grid.addEventListener("click", function(e){
     if(e.target.classList && e.target.classList.contains("piece__desc")) e.target.classList.toggle("is-open");
