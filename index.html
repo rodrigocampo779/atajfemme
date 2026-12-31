@@ -2450,6 +2450,12 @@
     var c = document.getElementById("p-" + p.id);
     if(c){ c.classList.remove("piece--row-start"); grid.appendChild(c); }
   });
+  // Todo lo que dice "New in" queda junto, arrancando después del Fara y el Mila.
+  var newInRef = document.getElementById("p-mila") || document.getElementById("p-fara");
+  PRODUCTS.filter(function(p){ return p.tag === "New in" && p.id !== "fara" && p.id !== "mila"; }).forEach(function(p){
+    var c = document.getElementById("p-" + p.id);
+    if(c && newInRef){ c.classList.remove("piece--row-start"); grid.insertBefore(c, newInRef.nextSibling); newInRef = c; }
+  });
   // En el celu la descripción se corta en 2 líneas: al tocarla se abre.
   grid.addEventListener("click", function(e){
     if(e.target.classList && e.target.classList.contains("piece__desc")) e.target.classList.toggle("is-open");
