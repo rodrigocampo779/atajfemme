@@ -1236,6 +1236,28 @@
 
   var PRODUCTS = [
     {
+      id:"fara", name:"Vestido Fara", tag:"New in", cat:"vestidos",
+      desc:"Vestido mini de brodery de punto estampado floral, con breteles regulables, volados fruncidos y lazo regulable en el delantero. Copas marcadas, costuras verticales y ruedo ondulado. Cada color tiene talles limitados — elegí primero el color.",
+      price:27500, img:"img/p/fara_grupo-1b4e8a92.jpg",
+      alt:"Vestido Fara en rosa, crema y blanco, en percha", size:"tall",
+      photoByColor:true,
+      gallery:[
+        { img:"img/p/fara_modelo-5a9c3e61.jpg", alt:"Modelo con Vestido Fara blanco de brodery floral" },
+        { img:"img/p/fara_blanco-2c7f9d13.jpg", alt:"Vestido Fara blanco de brodery floral, en maniquí" },
+        { img:"img/p/fara_crema-3e8a1c47.jpg", alt:"Vestido Fara crema de brodery floral, en maniquí" },
+        { img:"img/p/fara_rosa-4f6b2d58.jpg", alt:"Vestido Fara rosa de brodery floral, en maniquí" }
+      ],
+      measures:{
+        S:{ "Contorno de pecho":"74cm", "Contorno de cintura":"80cm", "Largo":"60cm" },
+        M:{ "Contorno de pecho":"76cm", "Contorno de cintura":"82cm", "Largo":"61cm" }
+      },
+      variants:[
+        { color:"Blanco", sizes:["S","M"], img:"img/p/fara_blanco-2c7f9d13.jpg", alt:"Vestido Fara blanco de brodery floral, en maniquí" },
+        { color:"Crema",  sizes:["S","M"], img:"img/p/fara_crema-3e8a1c47.jpg", alt:"Vestido Fara crema de brodery floral, en maniquí" },
+        { color:"Rosa",   sizes:["S","M"], img:"img/p/fara_rosa-4f6b2d58.jpg", alt:"Vestido Fara rosa de brodery floral, en maniquí" }
+      ]
+    },
+    {
       id:"remera-vintage", name:"Remera Vintage", tag:"La más pedida", cat:"remeras", promo:"vintage",
       desc:"Remera a rayas, cuello redondo, estilo Y2K. Cada color tiene talles limitados — elegí primero el color.",
       price:13000, img:"img/p/remera_modelo2-d1dfb65d.jpg",
@@ -1567,28 +1589,6 @@
       ]
     },
     {
-      id:"fara", name:"Vestido Fara", tag:"New in", cat:"vestidos",
-      desc:"Vestido mini de brodery de punto estampado floral, con breteles regulables, volados fruncidos y lazo regulable en el delantero. Copas marcadas, costuras verticales y ruedo ondulado. Cada color tiene talles limitados — elegí primero el color.",
-      price:27500, img:"img/p/fara_modelo-5a9c3e61.jpg",
-      alt:"Modelo con Vestido Fara blanco de brodery floral", size:"tall",
-      photoByColor:true,
-      gallery:[
-        { img:"img/p/fara_grupo-1b4e8a92.jpg", alt:"Vestido Fara en rosa, crema y blanco, en percha" },
-        { img:"img/p/fara_blanco-2c7f9d13.jpg", alt:"Vestido Fara blanco de brodery floral, en maniquí" },
-        { img:"img/p/fara_crema-3e8a1c47.jpg", alt:"Vestido Fara crema de brodery floral, en maniquí" },
-        { img:"img/p/fara_rosa-4f6b2d58.jpg", alt:"Vestido Fara rosa de brodery floral, en maniquí" }
-      ],
-      measures:{
-        S:{ "Contorno de pecho":"74cm", "Contorno de cintura":"80cm", "Largo":"60cm" },
-        M:{ "Contorno de pecho":"76cm", "Contorno de cintura":"82cm", "Largo":"61cm" }
-      },
-      variants:[
-        { color:"Blanco", sizes:["S","M"], img:"img/p/fara_blanco-2c7f9d13.jpg", alt:"Vestido Fara blanco de brodery floral, en maniquí" },
-        { color:"Crema",  sizes:["S","M"], img:"img/p/fara_crema-3e8a1c47.jpg", alt:"Vestido Fara crema de brodery floral, en maniquí" },
-        { color:"Rosa",   sizes:["S","M"], img:"img/p/fara_rosa-4f6b2d58.jpg", alt:"Vestido Fara rosa de brodery floral, en maniquí" }
-      ]
-    },
-    {
       id:"victoria", name:"Vestido Victoria", tag:null, cat:"vestidos",
       desc:"Vestido mini con breteles finos regulables y espalda cruzada. Cada color tiene talles limitados — elegí primero el color.",
       price:20500, img:"img/p/victoria_modelo_blanco-950b4a4e.jpg",
@@ -1599,8 +1599,8 @@
         L:{ "Contorno de pecho":"68cm (se estira hasta 88cm)", "Contorno de cadera":"70cm (se estira hasta 96cm)", "Largo":"68cm" }
       },
       variants:[
-        { color:"Chocolate", sizes:["S","L"],         img:"img/p/victoria_choco-428b470f.jpg",  alt:"Vestido Victoria chocolate, en maniquí" },
-        { color:"Blanco",    sizes:["S","M"], img:"img/p/victoria_blanco-1b0c9bbc.jpg", alt:"Vestido Victoria blanco, en maniquí" }
+        { color:"Blanco",    sizes:["S","M"], img:"img/p/victoria_blanco-1b0c9bbc.jpg", alt:"Vestido Victoria blanco, en maniquí" },
+        { color:"Chocolate", sizes:["S","L"],         img:"img/p/victoria_choco-428b470f.jpg",  alt:"Vestido Victoria chocolate, en maniquí" }
       ]
     },
     {
@@ -2441,6 +2441,9 @@
   }
   window.openXmas = openXmas;
   if((window.XMAS_LAUNCH && Date.now() >= window.XMAS_LAUNCH) || /[?&]xmas=1/.test(location.search)) openXmas();
+  // Vestido Fara va primero de todos.
+  var faraCard = document.getElementById("p-fara");
+  if(faraCard){ faraCard.classList.remove("piece--row-start"); grid.insertBefore(faraCard, grid.firstChild); }
   // Vestidos Lupe, Victoria y Luciana van justo después del Mila.
   var ref = document.getElementById("p-mila");
   ["lupe","victoria","luciana"].forEach(function(id){
