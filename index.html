@@ -1341,7 +1341,7 @@
       sizes:["Único"], colors:null, size:"tall"
     },
     {
-      id:"kind", name:"Top Kind", tag:"New in", cat:"tops",
+      id:"kind", name:"Top Kind", tag:"New in", cat:"tops", photoPosition:"center 65%",
       desc:"Top de escote redondo con etiqueta. Talle único, en negro y crema.",
       price:12500, img:"img/p/kind_modelo-e4b17406.jpg",
       alt:"Modelo con Top Kind negro de escote redondo",
@@ -2139,7 +2139,7 @@
 
     card.innerHTML =
       '<div class="piece__frame">'+
-        '<img class="piece__photo" src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
+        '<img class="piece__photo" src="'+p.img+'" alt="'+p.alt+'" loading="lazy"'+(p.photoPosition ? ' style="object-position:'+p.photoPosition+'"' : '')+'>'+
         (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : '')+
         '<button type="button" class="piece__share" aria-label="Copiar enlace del producto"><svg class="hw"><use href="#icon-link"/></svg></button>'+
         '<span class="piece__zoom" aria-hidden="true"><svg class="hw"><use href="#icon-expand"/></svg></span>'+
