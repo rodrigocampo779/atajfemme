@@ -454,6 +454,7 @@
     background:var(--ink); color:var(--bone); border:1px solid var(--bone);
   }
   .piece__tag--offer{ background:#7a2a49; color:#f3ece7; box-shadow:0 4px 16px -4px rgba(122,42,73,.75); }
+  .piece__lastunit{ color:var(--rose); font-weight:600; margin:.2rem 0 0; }
   .piece__tag--new{ background:#FF8DA1; color:#1a0510; box-shadow:0 4px 16px -4px rgba(255,141,161,.75); }
   .piece__zoom{
     position:absolute; top:.9rem; right:.9rem; width:2.1rem; height:2.1rem; border-radius:999px;
@@ -2156,12 +2157,13 @@
     card.innerHTML =
       '<div class="piece__frame">'+
         '<img class="piece__photo" src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
-        (ultimaTalle && !p.flash ? '<span class="piece__tag piece__tag--limited">'+ultimaPalabra+' en '+ultimaTalle+'<span class="piece__tag-heart" aria-hidden="true">\u2665\uFE0E</span></span>' : (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : ''))+
+        (p.tag ? '<span class="'+tagClass+'">'+p.tag+'</span>' : '')+
         '<button type="button" class="piece__share" aria-label="Copiar enlace del producto"><svg class="hw"><use href="#icon-link"/></svg></button>'+
         '<span class="piece__zoom" aria-hidden="true"><svg class="hw"><use href="#icon-expand"/></svg></span>'+
       '</div>'+
       '<div class="piece__body">'+
         '<div class="piece__head"><h3>'+p.name+'</h3><span class="piece__price">'+(p.oldPrice ? '<span class="piece__price-old">'+fmt(p.oldPrice)+'</span> ' : '')+fmt(p.price)+'</span></div>'+
+        (ultimaTalle && !p.flash ? '<p class="piece__lastunit">¡'+ultimaPalabra+' en '+ultimaTalle+'!</p>' : '')+
         '<p class="piece__desc">'+p.desc+'</p>'+
         (promoCard ? '<p class="piece__promo">'+promoCard+'</p>' : '')+
         '<div class="piece__variants">'+sizesHTML+colorsHTML+'</div>'+
