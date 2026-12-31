@@ -2428,9 +2428,11 @@
   }
   window.openXmas = openXmas;
   if((window.XMAS_LAUNCH && Date.now() >= window.XMAS_LAUNCH) || /[?&]xmas=1/.test(location.search)) openXmas();
-  // Vestido Fara va primero de todos.
+  // Vestido Fara va primero de todos, y el Mila justo después.
   var faraCard = document.getElementById("p-fara");
   if(faraCard){ faraCard.classList.remove("piece--row-start"); grid.insertBefore(faraCard, grid.firstChild); }
+  var milaCard = document.getElementById("p-mila");
+  if(milaCard && faraCard){ milaCard.classList.remove("piece--row-start"); grid.insertBefore(milaCard, faraCard.nextSibling); }
   // Vestidos Lupe, Victoria y Luciana van justo después del Mila.
   var ref = document.getElementById("p-mila");
   ["lupe","victoria","luciana"].forEach(function(id){
